@@ -1,7 +1,4 @@
-'use client';
-import { Card, CardContent } from '@/components/ui';
 import { Button } from '@/components/ui/button';
-import { getDelayClass } from '@/utils';
 import { SocialLinks } from '@/lib/data';
 import Image from 'next/image';
 import { ChevronRight } from 'lucide-react';
@@ -9,19 +6,19 @@ import { Text } from '@/components/Text';
 
 export function Footer() {
   return (
-    <Card className='rounded-none py-10 text-left drop-shadow-lg fade-in border'>
-      <CardContent>
+    <footer className='border-t py-10'>
+      <div className='container mx-auto px-4'>
         <div className='flex justify-center items-center flex-col gap-4'>
           {/* Right: social links */}
           <div className='flex items-center md:justify-end flex-col md:flex-row gap-3
             flex-1'>
-            {SocialLinks.map((link, index) => (
+            {SocialLinks.map((link) => (
               <Button
-                key={index}
+                key={link.href}
                 variant='link'
                 size='sm'
                 asChild
-                className={`fade-in-from-bottom ${getDelayClass(index)} px-0 justify-end`}
+                className='px-0 text-foreground'
               >
                 <a
                   href={link.href}
@@ -31,7 +28,7 @@ export function Footer() {
                 >
                   <Image
                     src={link.icon}
-                    alt={link.title}
+                    alt=''
                     width={16}
                     height={16}
                     className='size-4 not-dark:invert-100 dark:invert-0'
@@ -88,7 +85,7 @@ export function Footer() {
             </Text>
           </div>
         </div>
-      </CardContent>
-    </Card>
+      </div>
+    </footer>
   );
 }

@@ -1,89 +1,41 @@
-'use client';
 import Link from 'next/link';
-import { LucideIcon, ArrowRight } from 'lucide-react';
 import Image from 'next/image';
 import { Text } from '@/components/Text';
 
 interface DiscoverCardProps {
-  className?: string;
-  icon?: LucideIcon;
   title: string;
   description: string;
   image: string;
   link: string;
-  isOpen: boolean;
 }
 
-export function DiscoverCard({
-  className,
-  icon: Icon,
-  title,
-  description,
-  image,
-  link,
-  isOpen,
-}: DiscoverCardProps) {
+export function DiscoverCard({ title, description, image, link }: DiscoverCardProps) {
   return (
     <Link
       href={link}
-      className={`group block h-full ${!isOpen ? 'pointer-events-none opacity-50' : ''}
-        ${className}`}
+      className='group flex flex-col gap-3 rounded-xl outline-none focus-visible:ring-3
+        focus-visible:ring-ring'
     >
-      <div className='relative h-full overflow-hidden rounded-4xl shadow-lg'>
+      <div className='relative aspect-4/3 overflow-hidden rounded-xl bg-muted'>
         <Image
           src={image}
-          alt={title}
+          alt=''
           fill
-          className='object-cover object-center t200e group-hover:scale-105 brightness-50
-            group-hover:brightness-100'
-          priority
+          className='object-cover'
+          sizes='(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw'
         />
-        <div
-          className='absolute inset-0 bg-linear-to-t from-black/90 via-black/30
-            to-black/10 transition-all duration-300 group-hover:from-black/75'
-        />
-
-        {Icon && (
-          <div
-            className='absolute left-4 top-4 rounded-full bg-white/20 p-2.5
-              backdrop-blur-sm transition-all duration-300 group-hover:bg-white/30'
-          >
-            <Icon size={16} strokeWidth={2} className='text-white' />
-          </div>
-        )}
-
-        <div className='absolute bottom-0 left-0 right-0 p-5'>
-          <div className='flex items-end justify-between'>
-            <div className='flex-1'>
-              <Text variant='hd-lg' className='text-white'>
-                {title}
-              </Text>
-              <Text
-                variant='default'
-                size='sm'
-                className='mt-1 translate-y-2 text-gray-300 opacity-0 transition-all
-                  duration-300 group-hover:translate-y-0 group-hover:opacity-100'
-              >
-                {description}
-              </Text>
-            </div>
-            <div
-              className='ml-3 flex translate-x-2 items-center gap-1 opacity-0
-                transition-all duration-300 group-hover:translate-x-0
-                group-hover:opacity-100'
-            >
-              <Text
-                as='span'
-                variant='label'
-                size='xs'
-                className='font-semibold text-white'
-              >
-                Explore
-              </Text>
-              <ArrowRight size={14} className='text-white' />
-            </div>
-          </div>
-        </div>
+      </div>
+      <div>
+        <Text
+          as='h3'
+          variant='hd-sm'
+          className='underline-offset-4 group-hover:underline'
+        >
+          {title}
+        </Text>
+        <Text variant='muted' size='sm'>
+          {description}
+        </Text>
       </div>
     </Link>
   );

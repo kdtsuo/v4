@@ -10,8 +10,9 @@ const textVariants = cva('', {
       'hd-sm': 'text-base md:text-lg lg:text-xl font-semibold',
       'hd-md': 'text-lg md:text-xl lg:text-2xl font-bold',
       'hd-lg': 'text-xl md:text-2xl lg:text-3xl font-bold',
-      'hd-xl': 'text-2xl md:text-4xl lg:text-5xl font-bold',
-      'hd-xxl': 'text-3xl md:text-5xl lg:text-6xl font-bold',
+      'hd-xl': 'font-display text-3xl md:text-4xl font-normal text-balance',
+      'hd-xxl':
+        'logo-lettering font-display text-4xl md:text-6xl leading-tight md:leading-tight font-normal text-balance',
       // Semantic variants — only style, scale comes from `size` prop
       default: '',
       muted: 'text-muted-foreground',

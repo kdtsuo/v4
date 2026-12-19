@@ -1,6 +1,6 @@
 'use client';
 import { useCallback, useEffect, useState } from 'react';
-import Image from 'next/image';
+import { PhotoHero } from '@/components/PhotoHero';
 import { useAuth, useToast } from '@/hooks';
 import { supabase } from '@/lib';
 import type { Position } from '@/types';
@@ -16,8 +16,6 @@ import {
 } from '@/components/ui';
 import * as PositionsActions from '@/components/PositionsActions';
 import Link from 'next/link';
-import { useTheme } from 'next-themes';
-import { getDelayClass } from '@/utils';
 import { Text } from '@/components/Text';
 
 const fallbackPositions: Position[] = [
@@ -86,7 +84,6 @@ export default function Positions() {
   const [isLoading, setIsLoading] = useState<boolean>(true);
   const { user } = useAuth();
   const { toast } = useToast();
-  const { theme } = useTheme();
 
   const fetchPositionFromDatabase = useCallback(
     async (options?: { silent?: boolean }) => {
@@ -124,81 +121,34 @@ export default function Positions() {
   };
 
   return (
-    <div className='animate-fade-in overflow-x-hidden'>
-      <div className='relative h-screen w-screen'>
-        <Image
-          className='object-cover brightness-[0.25]'
-          src='/assets/img/stock/joinourteam.jpeg'
-          alt='team'
-          fill
-          priority
-        />
-        <div
-          className='relative flex h-full flex-col items-center justify-center space-y-4
-            p-4 text-white'
-        >
-          <div className='flex flex-col justify-center max-w-screen-sm'>
-            <Text
-              variant='hd-xxl'
-              className='text-lightblue-100 fade-in-from-bottom my-5 text-center delay-75'
-            >
-              Find out what position fits you!
-            </Text>
-            <Text
-              variant='default'
-              size='xl'
-              className='fade-in-from-bottom text-center delay-150'
-            >
-              We have a variety of positions available for you to join! Whether
-              you&apos;re interested in dancing, videography, or graphic design, we have a
-              spot for you.
-            </Text>
-          </div>
-          <div className='fade-in-from-bottom delay-300'>
-            <Button
-              variant='default'
-              onClick={() => {
-                const section = document.getElementById('positions-section');
-                if (section) section.scrollIntoView({ behavior: 'smooth' });
-              }}
-            >
-              Explore Positions <ArrowDown />
-            </Button>
-          </div>
-        </div>
-      </div>
-
-      <div id='positions-section' />
-
-      <section
-        style={{
-          background: `var(--bg-xless-dotted-${theme === 'dark' ? 'dark' : 'light'})`,
-        }}
-        className='py-16'
+    <div className='animate-fade-in'>
+      <PhotoHero
+        image='/assets/img/stock/joinourteam.jpeg'
+        alt='KDT members'
+        title='Join the team'
+        description='Perform, teach, film or help run the club. Each position has its own application form.'
       >
-        <Card className='container mx-auto p-8'>
-          <div className='fade-in-from-bottom mb-10 text-center'>
-            <Text
-              variant='caption'
-              size='xs'
-              className='mb-1 font-semibold uppercase tracking-[0.2em]'
-            >
-              Join the Team
-            </Text>
-            <Text variant='hd-xl'>Positions</Text>
-            <Text variant='muted' className='mt-3'>
-              Explore the various positions available to join within our club!
-            </Text>
-          </div>
+        <Button asChild>
+          <a href='#positions-section'>
+            <ArrowDown /> See positions
+          </a>
+        </Button>
+      </PhotoHero>
+
+      <section id='positions-section' className='y2k-sky scroll-mt-16 py-16'>
+        <div className='container mx-auto px-4'>
+          <Text variant='hd-xl' className='mb-8'>
+            Positions
+          </Text>
 
           {/* Admin — add button */}
           {user && (
-            <div className='fade-in-from-bottom mb-6 flex justify-center'>
+            <div className='mb-6 flex'>
               <PositionsActions.AddEdit
                 onPositionSaved={fetchPositionFromDatabase}
                 trigger={
                   <Button variant='default'>
-                    <Plus className='h-4 w-4' /> Add Position
+                    <Plus /> Add Position
                   </Button>
                 }
               />
@@ -209,7 +159,7 @@ export default function Positions() {
           {isLoading ? (
             <div className='grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3'>
               {[...Array(6)].map((_, i) => (
-                <Card key={i} className='fade-in-from-bottom'>
+                <Card key={i}>
                   <div className='p-6 space-y-3'>
                     <Skeleton className='h-5 w-24 rounded-full' />
                     <Skeleton className='h-7 w-3/4' />
@@ -225,12 +175,8 @@ export default function Positions() {
             </div>
           ) : (
             <div className='grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3'>
-              {positionsData.map((position, index) => (
-                <Card
-                  key={position.id}
-                  className={`fade-in-from-bottom ${getDelayClass(index)} flex flex-col
-                    gap-2 justify-between`}
-                >
+              {positionsData.map((position) => (
+                <Card key={position.id} className='flex flex-col justify-between gap-2'>
                   <CardHeader className='gap-3'>
                     {/* Status + admin controls row */}
                     <div className='flex items-center justify-between'>
@@ -247,7 +193,7 @@ export default function Positions() {
                             ${position.is_accepting_responses ? 'bg-green-500' : 'bg-red-500'}`}
                         />
                         {position.is_accepting_responses
-                          ? 'Accepting Applications'
+                          ? 'Accepting applications'
                           : 'Closed'}
                       </span>
 
@@ -311,7 +257,7 @@ export default function Positions() {
                         className='flex-1'
                         onClick={() => handleCopyLink(position.form_url, position.label)}
                       >
-                        <Clipboard className='h-4 w-4' /> Copy Link
+                        <Clipboard /> Copy link
                       </Button>
                       <Button variant='default' className='flex-1' asChild>
                         <Link
@@ -319,7 +265,7 @@ export default function Positions() {
                           target='_blank'
                           rel='noopener noreferrer'
                         >
-                          <ExternalLink className='h-4 w-4' /> Go to Form
+                          <ExternalLink /> Open form
                         </Link>
                       </Button>
                     </CardFooter>
@@ -328,7 +274,7 @@ export default function Positions() {
               ))}
             </div>
           )}
-        </Card>
+        </div>
       </section>
     </div>
   );

@@ -4,11 +4,11 @@ import { useCallback, useEffect, useState } from 'react';
 import { useAuth, useToast } from '@/hooks';
 import { supabase } from '@/lib';
 import type { Link } from '@/types';
-import { Loader2, Edit, Trash2, ArrowUpDown, Plus } from 'lucide-react';
+import { Edit, Trash2, ArrowUpDown, Plus } from 'lucide-react';
 import { IconLinkWide } from '@/components/';
 import { fallbackLinks } from '@/lib/data';
-import { Button } from '@/components/ui';
-import { getDelayClass, isScheduledLinkVisible } from '@/utils';
+import { Button, Spinner } from '@/components/ui';
+import { isScheduledLinkVisible } from '@/utils';
 import * as HomeActions from '@/components/HomeActions';
 
 function isLinkVisible(link: Link) {
@@ -58,18 +58,15 @@ export function LinkTrees() {
   }, [fetchLinks]);
 
   return (
-    <div
-      className={`m-auto mt-5 mb-4 flex w-full flex-col justify-center space-y-4 px-4
-        md:mt-10 md:max-w-1/2 lg:mx-4`}
-    >
+    <div className='mt-8 flex w-full flex-col gap-3'>
       {user && (
-        <div className='mb-4 flex flex-wrap justify-center gap-2'>
+        <div className='mb-1 flex flex-wrap gap-2'>
           {/* Add Link Button */}
           <HomeActions.AddEdit
             onLinkSaved={fetchLinks}
             trigger={
               <Button variant='default'>
-                <Plus className='h-4 w-4' /> Add
+                <Plus /> Add
               </Button>
             }
           />
@@ -80,7 +77,7 @@ export function LinkTrees() {
             onLinkSaved={fetchLinks}
             trigger={
               <Button variant='secondary'>
-                <Edit className='h-4 w-4' /> Edit
+                <Edit /> Edit
               </Button>
             }
           />
@@ -91,7 +88,7 @@ export function LinkTrees() {
             onLinkDeleted={fetchLinks}
             trigger={
               <Button variant='secondary'>
-                <Trash2 className='h-4 w-4' /> Delete
+                <Trash2 /> Delete
               </Button>
             }
           />
@@ -102,7 +99,7 @@ export function LinkTrees() {
             onLinksReordered={fetchLinks}
             trigger={
               <Button variant='secondary'>
-                <ArrowUpDown className='h-4 w-4' /> Reorder
+                <ArrowUpDown /> Reorder
               </Button>
             }
           />
@@ -110,11 +107,11 @@ export function LinkTrees() {
       )}
 
       {loading ? (
-        <div className='flex justify-center pb-[860px]'>
-          <Loader2 className='h-12 w-12 animate-spin rounded-full text-gray-700' />
+        <div className='flex min-h-60 items-center justify-center'>
+          <Spinner className='size-10' />
         </div>
       ) : (
-        (user ? links : links.filter(isLinkVisible)).map((link, idx) => {
+        (user ? links : links.filter(isLinkVisible)).map((link) => {
           const isPendingSchedule = Boolean(
             user && link.scheduled_at && !isScheduledLinkVisible(link.scheduled_at)
           );
@@ -128,9 +125,6 @@ export function LinkTrees() {
               date={link.date}
               price={link.price}
               scheduledAt={isPendingSchedule ? link.scheduled_at : undefined}
-              className={`bg-secondary border-ring drop-shadow-box hover:bg-muted
-                fade-in-from-bottom fill-mode-both border-2 text-center
-                ${getDelayClass(idx)}`}
             />
           );
         })

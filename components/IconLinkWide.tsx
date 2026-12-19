@@ -41,11 +41,7 @@ export function IconLinkWide({
       <Button
         asChild
         variant='secondary'
-        className={cn(
-          `t200e group relative flex h-20 w-full items-center rounded-4xl px-4 py-3
-          text-lg font-medium`,
-          className
-        )}
+        className={cn('flex h-16 w-full items-center px-5 text-base', className)}
       >
         <a href={link} target='_blank' rel='noopener noreferrer'>
           <div className='flex w-full items-center'>
@@ -54,41 +50,24 @@ export function IconLinkWide({
               {imagePath && (
                 <Image
                   src={imagePath}
-                  alt={label}
+                  alt=''
                   width={32}
                   height={32}
                   className='h-auto w-8'
                 />
               )}
             </div>
-            <h1 className='grow truncate text-center text-base md:text-xl'>{label}</h1>
-            <div className='shrink-0'>
-              <ChevronRight
-                className='t200e -translate-x-full opacity-0 group-hover:translate-x-0
-                  group-hover:opacity-100'
-              />
+            <span className='grow truncate text-left'>{label}</span>
+            <div className='flex shrink-0 items-center gap-1.5 pl-3'>
+              {scheduledAt && <Badge>{formatScheduledForBadge(scheduledAt)}</Badge>}
+              {isNew && <Badge>New</Badge>}
+              {typeof price === 'number' && !isNaN(price) && (
+                <Badge variant={price === 0 ? 'green' : 'outline'}>
+                  {price === 0 ? 'Free' : `$${price.toFixed(2)}`}
+                </Badge>
+              )}
+              <ChevronRight className='text-muted-foreground' />
             </div>
-          </div>
-
-          <div className='absolute top-0 left-0 m-1 mt-1 ml-2 flex gap-1'>
-            {scheduledAt && (
-              <Badge className='text-xs py-0'>
-                {formatScheduledForBadge(scheduledAt)}
-              </Badge>
-            )}
-          </div>
-
-          <div className='absolute top-0 right-0 m-1 mt-2 mr-2 flex gap-1'>
-            {isNew && (
-              <Badge variant='default' className='text-xs'>
-                NEW
-              </Badge>
-            )}
-            {typeof price === 'number' && !isNaN(price) && (
-              <Badge variant={price === 0 ? 'green' : 'gold'} className='text-xs'>
-                {price === 0 ? 'FREE' : `$${price.toFixed(2)}`}
-              </Badge>
-            )}
           </div>
         </a>
       </Button>

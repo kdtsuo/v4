@@ -2,13 +2,13 @@
 import { useEffect, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight, DollarSign, ExternalLink } from 'lucide-react';
+import { DollarSign, ExternalLink } from 'lucide-react';
 import { Text } from '@/components/Text';
 import { Spinner } from '@/components/ui/spinner';
 import { Alert, AlertDescription } from '@/components/ui/alert';
-import { getDelayClass } from '@/utils';
 import type { ClubData, MerchItem } from '@/types';
 import { ExpandableGridSection } from './ExpandableGridSection';
+import { MediaCard } from './MediaCard';
 import { Badge } from './ui/badge';
 import { Card, CardHeader, CardContent, CardFooter } from './ui/card';
 import {
@@ -42,38 +42,10 @@ function MerchDetailsDialog({ item }: { item: MerchItem }) {
               className='w-full h-auto object-contain'
               sizes='(max-width: 640px) 100vw, 32rem'
             />
-            <div
-              className='absolute inset-0 bg-linear-to-t from-black/80 via-black/10
-                to-transparent'
-            />
-            <Badge
-              className={`border absolute left-4 top-4 rounded-full px-3 py-1
-                backdrop-blur-sm ${isFree ? 'bg-emerald-500/80' : 'bg-primary'}`}
-            >
-              <Text
-                as='span'
-                variant='label'
-                size='xs'
-                className='font-semibold text-white'
-              >
-                {item.price}
-              </Text>
-            </Badge>
-            {item.preOrder && (
-              <Badge
-                className='border absolute right-4 top-4 rounded-full bg-amber-500/80 px-3
-                  py-1 backdrop-blur-sm'
-              >
-                <Text
-                  as='span'
-                  variant='label'
-                  size='xs'
-                  className='font-semibold text-white'
-                >
-                  Pre-order
-                </Text>
-              </Badge>
-            )}
+            <div className='absolute top-4 left-4 flex gap-1.5'>
+              <Badge variant={isFree ? 'green' : 'default'}>{item.price}</Badge>
+              {item.preOrder && <Badge variant='secondary'>Pre-order</Badge>}
+            </div>
           </div>
 
           <CardHeader className='py-2 border-b'>
@@ -115,8 +87,7 @@ function MerchDetailsDialog({ item }: { item: MerchItem }) {
           </DialogClose>
           <Button asChild className='w-full sm:w-auto'>
             <Link href={item.link} target='_blank' rel='noopener noreferrer'>
-              {item.price === 'Free' ? 'Free on Rubric' : item.price + ' on Rubric'}
-              <ExternalLink size={14} />
+              <ExternalLink /> {isFree ? 'Claim on Rubric' : 'Buy on Rubric'}
             </Link>
           </Button>
         </CardFooter>
@@ -125,90 +96,30 @@ function MerchDetailsDialog({ item }: { item: MerchItem }) {
   );
 }
 
-function MerchCard({ item, index }: { item: MerchItem; index: number }) {
+function MerchCard({ item }: { item: MerchItem }) {
   const isFree = item.price.toLowerCase().includes('free');
 
   return (
     <Dialog>
       <DialogTrigger asChild>
-        <button
-          type='button'
-          className={`group block h-full w-full text-left fade-in-from-bottom
-            ${getDelayClass(index)}`}
-        >
-          <div className='relative h-full min-h-70 overflow-hidden rounded-4xl shadow-lg'>
+        <MediaCard
+          title={item.title}
+          media={
             <Image
               src={item.image}
-              alt={item.title}
+              alt=''
               fill
-              className='object-cover object-center t200e group-hover:scale-105
-                brightness-50 group-hover:brightness-100'
-              sizes='(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 25vw'
+              className='object-cover'
+              sizes='(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw'
             />
-            <div
-              className='absolute inset-0 bg-linear-to-t from-black/90 via-black/30
-                to-black/10 transition-all duration-300 group-hover:from-black/75'
-            />
-
-            {item.preOrder && (
-              <Badge
-                className='absolute left-4 top-4 rounded-full bg-amber-500/80 px-3 py-1
-                  backdrop-blur-sm transition-all duration-300
-                  group-hover:bg-amber-500/90'
-              >
-                <Text
-                  as='span'
-                  variant='label'
-                  size='xs'
-                  className='font-semibold text-white'
-                >
-                  Pre-order
-                </Text>
-              </Badge>
-            )}
-
-            <Badge
-              className={`absolute left-4 top-4 rounded-full px-3 py-1 backdrop-blur-sm
-                ${isFree ? 'bg-emerald-500/80' : 'bg-white/20'}`}
-            >
-              <Text
-                as='span'
-                variant='label'
-                size='xs'
-                className='font-semibold text-white'
-              >
-                {item.price}
-              </Text>
-            </Badge>
-
-            <div className='absolute bottom-0 left-0 right-0 p-5'>
-              <div
-                className='transition-transform duration-300 translate-y-full
-                  group-hover:translate-y-0'
-              >
-                <Text variant='hd-md' className='text-white line-clamp-2'>
-                  {item.title}
-                </Text>
-              </div>
-
-              <div
-                className='mt-3 flex translate-x-2 items-center gap-1 opacity-0
-                  transition-all duration-300 group-hover:translate-x-0
-                  group-hover:opacity-100'
-              >
-                <Text
-                  as='span'
-                  variant='label'
-                  size='xs'
-                  className='font-semibold text-white'
-                >
-                  View Item
-                </Text>
-                <ArrowRight size={14} className='text-white' />
-              </div>
-            </div>
-          </div>
-        </button>
+          }
+          badges={
+            <>
+              <Badge variant={isFree ? 'green' : 'default'}>{item.price}</Badge>
+              {item.preOrder && <Badge variant='secondary'>Pre-order</Badge>}
+            </>
+          }
+        />
       </DialogTrigger>
 
       <MerchDetailsDialog item={item} />
@@ -243,38 +154,29 @@ export function Merchandise() {
   if (!loading && !error && merchandise.length === 0) return null;
 
   return (
-    <section className='container mx-auto px-4 mb-4 mt-10'>
-      <Card className='p-4'>
-        <div className='fade-in-from-bottom text-center'>
-          <Text
-            variant='caption'
-            size='xs'
-            className='mb-1 font-semibold uppercase tracking-[0.2em]'
-          >
-            Shop
-          </Text>
-          <Text variant='hd-xl'>Merchandise</Text>
+    <section className='container mx-auto mt-20 px-4'>
+      <Text variant='hd-xl' className='mb-6'>
+        Merchandise
+      </Text>
+
+      {loading && (
+        <div className='flex min-h-[240px] items-center justify-center'>
+          <Spinner className='w-10 h-10' />
         </div>
+      )}
 
-        {loading && (
-          <div className='flex min-h-[240px] items-center justify-center'>
-            <Spinner className='w-10 h-10' />
-          </div>
-        )}
+      {!loading && error && (
+        <Alert variant='destructive'>
+          <AlertDescription>{error}</AlertDescription>
+        </Alert>
+      )}
 
-        {!loading && error && (
-          <Alert variant='destructive'>
-            <AlertDescription>{error}</AlertDescription>
-          </Alert>
-        )}
-
-        {!loading && !error && (
-          <ExpandableGridSection
-            items={merchandise}
-            renderCard={(item, i) => <MerchCard item={item} index={i} />}
-          />
-        )}
-      </Card>
+      {!loading && !error && (
+        <ExpandableGridSection
+          items={merchandise}
+          renderCard={(item) => <MerchCard item={item} />}
+        />
+      )}
     </section>
   );
 }
