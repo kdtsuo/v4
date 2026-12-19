@@ -41,7 +41,11 @@ export function IconLinkWide({
       <Button
         asChild
         variant='secondary'
-        className={cn('flex h-16 w-full items-center px-5 text-base', className)}
+        className={cn(
+          `t200e group flex h-auto min-h-16 w-full items-center px-5 py-2 text-base
+          whitespace-normal`,
+          className
+        )}
       >
         <a href={link} target='_blank' rel='noopener noreferrer'>
           <div className='flex w-full items-center'>
@@ -53,11 +57,11 @@ export function IconLinkWide({
                   alt=''
                   width={32}
                   height={32}
-                  className='h-auto w-8'
+                  className='size-8 object-contain'
                 />
               )}
             </div>
-            <span className='grow truncate text-left'>{label}</span>
+            <span className='grow text-left leading-snug'>{label}</span>
             <div className='flex shrink-0 items-center gap-1.5 pl-3'>
               {scheduledAt && <Badge>{formatScheduledForBadge(scheduledAt)}</Badge>}
               {isNew && <Badge>New</Badge>}
@@ -66,7 +70,9 @@ export function IconLinkWide({
                   {price === 0 ? 'Free' : `$${price.toFixed(2)}`}
                 </Badge>
               )}
-              <ChevronRight className='text-muted-foreground' />
+              <ChevronRight
+                className='t200e text-muted-foreground group-hover:translate-x-1'
+              />
             </div>
           </div>
         </a>

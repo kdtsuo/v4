@@ -19,6 +19,7 @@ import * as CommitteeAction from '@/components/CommitteeActions';
 import Image from 'next/image';
 import { PageTitle } from '@/components/PageTitle';
 import { Text } from '@/components/Text';
+import { getDelayClass } from '@/utils';
 
 const instagramIcon = '/assets/img/icons/instagram.svg';
 const linkedinIcon = '/assets/img/icons/linkedin.svg';
@@ -129,10 +130,11 @@ export default function Committee() {
             </div>
           ) : (
             <div className='grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4'>
-              {sortedMembers.map((member) => (
+              {sortedMembers.map((member, index) => (
                 <MemberCard
                   key={member.id}
                   member={member}
+                  index={index}
                   isAdmin={!!user}
                   onMemberSaved={fetchTeamMembers}
                   onMemberDeleted={fetchTeamMembers}
@@ -148,11 +150,13 @@ export default function Committee() {
 
 function MemberCard({
   member,
+  index,
   isAdmin,
   onMemberSaved,
   onMemberDeleted,
 }: {
   member: TeamMember;
+  index: number;
   isAdmin: boolean;
   onMemberSaved: () => void;
   onMemberDeleted: () => void;
@@ -160,7 +164,7 @@ function MemberCard({
   const displayBio = member.bio || member.instagram_bio;
 
   return (
-    <Card key={member.id} className='relative'>
+    <Card className={`fade-in-from-bottom ${getDelayClass(index)} relative`}>
       {isAdmin && (
         <div className='absolute right-2 top-2 z-10 flex gap-1.5'>
           <CommitteeAction.AddEditMemberDialog

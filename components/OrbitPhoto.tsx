@@ -4,7 +4,7 @@ import { Sparkles } from '@/components/Sparkles';
 /** Photo inside the tilted ring from the KDT logo, with its sparkles at the top right. */
 export function OrbitPhoto({ src, alt }: { src: string; alt: string }) {
   return (
-    <div className='relative p-4'>
+    <div className='fade-in-from-bottom relative p-4 [animation-delay:150ms]'>
       <div
         className='relative aspect-4/3 -rotate-6 overflow-hidden rounded-[50%] border-8
           border-white outline-3 outline-chart-2 md:border-12'

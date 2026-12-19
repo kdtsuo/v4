@@ -7,6 +7,7 @@ import { Text } from '@/components/Text';
 import { Spinner } from '@/components/ui/spinner';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import type { ClubData, MerchItem } from '@/types';
+import { getDelayClass } from '@/utils';
 import { ExpandableGridSection } from './ExpandableGridSection';
 import { MediaCard } from './MediaCard';
 import { Badge } from './ui/badge';
@@ -96,20 +97,21 @@ function MerchDetailsDialog({ item }: { item: MerchItem }) {
   );
 }
 
-function MerchCard({ item }: { item: MerchItem }) {
+function MerchCard({ item, index }: { item: MerchItem; index: number }) {
   const isFree = item.price.toLowerCase().includes('free');
 
   return (
     <Dialog>
       <DialogTrigger asChild>
         <MediaCard
+          className={`fade-in-from-bottom ${getDelayClass(index)}`}
           title={item.title}
           media={
             <Image
               src={item.image}
               alt=''
               fill
-              className='object-cover'
+              className='t200e object-cover group-hover:scale-105'
               sizes='(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw'
             />
           }
@@ -174,7 +176,7 @@ export function Merchandise() {
       {!loading && !error && (
         <ExpandableGridSection
           items={merchandise}
-          renderCard={(item) => <MerchCard item={item} />}
+          renderCard={(item, index) => <MerchCard item={item} index={index} />}
         />
       )}
     </section>

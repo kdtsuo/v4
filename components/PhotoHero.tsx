@@ -21,7 +21,11 @@ export function PhotoHero({ image, alt, title, description, children }: PhotoHer
       />
       <div className='relative container mx-auto px-4 pb-12 text-white'>
         <PageTitle title={title} description={description} />
-        {children && <div className='mt-6'>{children}</div>}
+        {children && (
+          <div className='fade-in-from-bottom mt-6 [animation-delay:300ms]'>
+            {children}
+          </div>
+        )}
       </div>
     </div>
   );

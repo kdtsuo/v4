@@ -3,6 +3,7 @@ import { SocialLinks } from '@/lib/data';
 import Image from 'next/image';
 import { ChevronRight } from 'lucide-react';
 import { Text } from '@/components/Text';
+import { getDelayClass } from '@/utils';
 
 export function Footer() {
   return (
@@ -12,13 +13,14 @@ export function Footer() {
           {/* Right: social links */}
           <div className='flex items-center md:justify-end flex-col md:flex-row gap-3
             flex-1'>
-            {SocialLinks.map((link) => (
+            {SocialLinks.map((link, index) => (
               <Button
                 key={link.href}
                 variant='link'
                 size='sm'
                 asChild
-                className='px-0 text-foreground'
+                className={`fade-in-from-bottom ${getDelayClass(index)} px-0
+                text-foreground max-md:h-10`}
               >
                 <a
                   href={link.href}
@@ -51,22 +53,32 @@ export function Footer() {
               <Text variant='muted' size='sm'>
                 built by
               </Text>
-              <a href='https://web8th.com' target='_blank' rel='noreferrer'>
+              <a
+                href='https://web8th.com'
+                target='_blank'
+                rel='noreferrer'
+                className='py-2'
+              >
                 <Image
                   src='/8th_svg.svg'
                   alt='Web8th'
                   width={48}
-                  height={48}
+                  height={30}
                   className='not-dark:invert-100'
                 />
               </a>
               <ChevronRight className='text-muted-foreground size-4' />
-              <a href='https://rinm.dev' target='_blank' rel='noreferrer'>
+              <a
+                href='https://rinm.dev'
+                target='_blank'
+                rel='noreferrer'
+                className='py-2'
+              >
                 <Image
                   src='/assets/img/rmlogo.png'
-                  alt='rmlogo'
+                  alt='Rin Meng'
                   width={48}
-                  height={48}
+                  height={27}
                   className='not-dark:invert-100'
                 />
               </a>

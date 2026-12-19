@@ -21,7 +21,7 @@ export function DiscoverCard({ title, description, image, link }: DiscoverCardPr
           src={image}
           alt=''
           fill
-          className='object-cover'
+          className='t200e object-cover group-hover:scale-105'
           sizes='(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw'
         />
       </div>

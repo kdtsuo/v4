@@ -8,7 +8,7 @@ import { Edit, Trash2, ArrowUpDown, Plus } from 'lucide-react';
 import { IconLinkWide } from '@/components/';
 import { fallbackLinks } from '@/lib/data';
 import { Button, Spinner } from '@/components/ui';
-import { isScheduledLinkVisible } from '@/utils';
+import { getDelayClass, isScheduledLinkVisible } from '@/utils';
 import * as HomeActions from '@/components/HomeActions';
 
 function isLinkVisible(link: Link) {
@@ -111,7 +111,7 @@ export function LinkTrees() {
           <Spinner className='size-10' />
         </div>
       ) : (
-        (user ? links : links.filter(isLinkVisible)).map((link) => {
+        (user ? links : links.filter(isLinkVisible)).map((link, index) => {
           const isPendingSchedule = Boolean(
             user && link.scheduled_at && !isScheduledLinkVisible(link.scheduled_at)
           );
@@ -125,6 +125,7 @@ export function LinkTrees() {
               date={link.date}
               price={link.price}
               scheduledAt={isPendingSchedule ? link.scheduled_at : undefined}
+              className={`fade-in-from-bottom ${getDelayClass(index)}`}
             />
           );
         })

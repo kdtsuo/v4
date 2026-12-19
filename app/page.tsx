@@ -14,12 +14,17 @@ export default function Home() {
       className='animate-fade-in y2k-sky overflow-x-clip pt-24 pb-16 md:pt-28'
     >
       <section
-        className='container mx-auto grid items-start gap-8 px-4 lg:grid-cols-2 lg:gap-12'
+        className='container mx-auto grid grid-cols-1 items-start gap-8 px-4
+          lg:grid-cols-2 lg:gap-12'
       >
         <div>
           <PageTitle
-            title='All things K-pop at UBCO'
-            description='Dance classes, events, performances and meetups for all K-pop fans.'
+            title={
+              <>
+                All things <span className='whitespace-nowrap'>K-pop</span> at UBCO
+              </>
+            }
+            description='Dance classes, events, performances and meetups for all K‑pop fans.'
           />
           <LinkTrees />
         </div>

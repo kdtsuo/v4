@@ -11,6 +11,7 @@ import {
   setCachedRubricDescription,
 } from '@/utils/rubricDescriptionCache';
 import type { ClubData, ClubEvent } from '@/types';
+import { getDelayClass } from '@/utils';
 import { ExpandableGridSection } from './ExpandableGridSection';
 import { MediaCard } from './MediaCard';
 import { Badge } from './ui/badge';
@@ -274,7 +275,7 @@ function EventDetailsDialog({ event, open }: { event: ClubEvent; open: boolean }
   );
 }
 
-function EventCard({ event }: { event: ClubEvent }) {
+function EventCard({ event, index }: { event: ClubEvent; index: number }) {
   const isFree = event.price.toLowerCase().includes('free');
   const [open, setOpen] = useState(false);
 
@@ -282,13 +283,14 @@ function EventCard({ event }: { event: ClubEvent }) {
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
         <MediaCard
+          className={`fade-in-from-bottom ${getDelayClass(index)}`}
           title={event.title}
           media={
             <Image
               src={event.image}
               alt=''
               fill
-              className='object-cover'
+              className='t200e object-cover group-hover:scale-105'
               sizes='(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw'
             />
           }
@@ -393,7 +395,7 @@ export function Events() {
             title='Upcoming Events'
             items={upcomingEvents}
             emptyMessage='No upcoming events'
-            renderCard={(event) => <EventCard event={event} />}
+            renderCard={(event, index) => <EventCard event={event} index={index} />}
           />
           <ReviewsSection />
         </>

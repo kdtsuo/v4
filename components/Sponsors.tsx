@@ -2,17 +2,18 @@
 
 import { useCallback, useEffect, useState } from 'react';
 import Image from 'next/image';
-import { Edit, ExternalLink, History, ImageIcon, Info, MapPin } from 'lucide-react';
+import { Edit, ExternalLink, History, ImageIcon, MapPin } from 'lucide-react';
 import { Text } from '@/components/Text';
 import { Spinner } from '@/components/ui/spinner';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { getTimeSince, supabase } from '@/lib';
+import { getDelayClass } from '@/utils';
 import { FallbackSponsors } from '@/lib/data';
 import type { SponsorData } from '@/types';
 import { MediaCard } from '@/components/MediaCard';
 import { PageTitle } from '@/components/PageTitle';
 import * as SponsorActions from '@/components/SponsorActions';
-import { useAuth, useMediaQuery, useToast } from '@/hooks';
+import { useAuth, useToast } from '@/hooks';
 import {
   Badge,
   Button,
@@ -25,9 +26,6 @@ import {
   DialogContent,
   DialogTitle,
   DialogTrigger,
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
 } from '@/components/ui';
 
 function sponsorTenureSort(a: SponsorData, b: SponsorData) {
@@ -172,10 +170,12 @@ function SponsorDetailsDialog({ sponsor }: { sponsor: SponsorData }) {
 
 function SponsorCard({
   sponsor,
+  index,
   isAdmin,
   onRefresh,
 }: {
   sponsor: SponsorData;
+  index: number;
   isAdmin: boolean;
   onRefresh: () => void;
 }) {
@@ -206,6 +206,7 @@ function SponsorCard({
 
         <DialogTrigger asChild>
           <MediaCard
+            className={`fade-in-from-bottom ${getDelayClass(index)}`}
             title={sponsor.title}
             // Always white: sponsor logos are drawn for light backgrounds.
             mediaClassName='flex items-center justify-center border bg-white p-8'
@@ -214,7 +215,7 @@ function SponsorCard({
                 src={sponsor.image}
                 alt={`${sponsor.title} logo`}
                 size={192}
-                className='max-h-full w-auto object-contain'
+                className='t200e max-h-full w-auto object-contain group-hover:scale-110'
               />
             }
             badges={<Badge>{sponsor.text}</Badge>}
@@ -237,7 +238,7 @@ function FeaturedSponsor({ sponsor }: { sponsor: SponsorData }) {
 
   return (
     <section className='container mx-auto mb-4 px-4'>
-      <Card className='p-6 md:p-8'>
+      <Card className='fade-in-from-bottom p-6 [animation-delay:300ms] md:p-8'>
         <div className='flex flex-col items-center gap-6 md:flex-row md:items-center'>
           <div
             className='flex size-44 shrink-0 items-center justify-center rounded-xl
@@ -299,53 +300,39 @@ function FeaturedSponsor({ sponsor }: { sponsor: SponsorData }) {
 
 function SponsorTierSection({
   title,
-  tooltip,
+  description,
   sponsors,
   isAdmin,
   onRefresh,
-  isMobile,
   emptyMessage,
 }: {
   title: string;
-  tooltip: string;
+  description: string;
   sponsors: SponsorData[];
   isAdmin: boolean;
   onRefresh: () => void;
-  isMobile: boolean;
   emptyMessage: string;
 }) {
   return (
     <div className='mb-10 last:mb-0'>
       <div className='mb-4'>
-        <div className='flex items-center gap-2'>
-          <Text as='h3' variant='hd-md'>
-            {title}
-          </Text>
-          <Tooltip>
-            <TooltipTrigger asChild>
-              <button
-                type='button'
-                aria-label={`About ${title}`}
-                className='text-muted-foreground inline-flex'
-              >
-                <Info size={16} />
-              </button>
-            </TooltipTrigger>
-            <TooltipContent side={isMobile ? 'top' : 'right'} align='center'>
-              {tooltip}
-            </TooltipContent>
-          </Tooltip>
-        </div>
+        <Text as='h3' variant='hd-md'>
+          {title}
+        </Text>
+        <Text variant='muted' size='sm'>
+          {description}
+        </Text>
       </div>
 
       {sponsors.length === 0 ? (
         <Text variant='muted'>{emptyMessage}</Text>
       ) : (
         <div className='grid grid-cols-1 gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-3'>
-          {sponsors.map((sponsor) => (
+          {sponsors.map((sponsor, index) => (
             <SponsorCard
               key={sponsor.id ?? sponsor.title}
               sponsor={sponsor}
+              index={index}
               isAdmin={isAdmin}
               onRefresh={onRefresh}
             />
@@ -359,7 +346,6 @@ function SponsorTierSection({
 export function Sponsors() {
   const { user } = useAuth();
   const { toast } = useToast();
-  const isMobile = useMediaQuery('(max-width: 768px)');
   const [isLoading, setIsLoading] = useState(true);
   const [sponsors, setSponsors] = useState<SponsorData[]>([]);
   const [error, setError] = useState(false);
@@ -459,31 +445,28 @@ export function Sponsors() {
 
           <SponsorTierSection
             title='Way Paver Sponsors'
-            tooltip='Our most dedicated sponsors who have been with us for 8 or more months.'
+            description='Our most dedicated sponsors who have been with us for 8 or more months.'
             sponsors={legacySponsors}
             isAdmin={!!user}
             onRefresh={fetchSponsors}
-            isMobile={isMobile}
             emptyMessage='No Way Paver sponsors yet.'
           />
 
           <SponsorTierSection
             title='Rising Stars Sponsors'
-            tooltip='Sponsors who have been with us for 4–7 months.'
+            description='Sponsors who have been with us for 4–7 months.'
             sponsors={veteranSponsors}
             isAdmin={!!user}
             onRefresh={fetchSponsors}
-            isMobile={isMobile}
             emptyMessage='No Rising Stars sponsors yet.'
           />
 
           <SponsorTierSection
             title='Debut Sponsors'
-            tooltip='Sponsors who joined us within the last 4 months.'
+            description='Sponsors who joined us within the last 4 months.'
             sponsors={newSponsors}
             isAdmin={!!user}
             onRefresh={fetchSponsors}
-            isMobile={isMobile}
             emptyMessage='No debut sponsors yet.'
           />
         </section>

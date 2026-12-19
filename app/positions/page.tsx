@@ -17,6 +17,7 @@ import {
 import * as PositionsActions from '@/components/PositionsActions';
 import Link from 'next/link';
 import { Text } from '@/components/Text';
+import { getDelayClass } from '@/utils';
 
 const fallbackPositions: Position[] = [
   {
@@ -175,8 +176,11 @@ export default function Positions() {
             </div>
           ) : (
             <div className='grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3'>
-              {positionsData.map((position) => (
-                <Card key={position.id} className='flex flex-col justify-between gap-2'>
+              {positionsData.map((position, index) => (
+                <Card
+                  key={position.id}
+                  className={`fade-in-from-bottom ${getDelayClass(index)} gap-4`}
+                >
                   <CardHeader className='gap-3'>
                     {/* Status + admin controls row */}
                     <div className='flex items-center justify-between'>
@@ -251,7 +255,7 @@ export default function Positions() {
                   )}
 
                   {(position.is_accepting_responses || user) && (
-                    <CardFooter className='flex gap-2 border-t pt-4'>
+                    <CardFooter className='mt-auto flex gap-2 border-t pt-4'>
                       <Button
                         variant='secondary'
                         className='flex-1'

@@ -8,6 +8,7 @@ import {
   CarouselPrevious,
 } from '@/components/ui';
 import { Text } from '@/components/Text';
+import { getDelayClass } from '@/utils';
 
 interface ActivityProps {
   images: string[];
@@ -21,8 +22,8 @@ function Activity({ images, title, text, index }: ActivityProps) {
 
   return (
     <div
-      className={`flex flex-col gap-6 lg:flex-row lg:items-center lg:gap-12
-        ${isReverse ? 'lg:flex-row-reverse' : ''}`}
+      className={`fade-in-from-bottom ${getDelayClass(index)} flex flex-col gap-6
+        lg:flex-row lg:items-center lg:gap-12 ${isReverse ? 'lg:flex-row-reverse' : ''}`}
     >
       <div className='relative w-full overflow-hidden rounded-xl lg:w-3/5'>
         <Carousel className='h-full w-full'>

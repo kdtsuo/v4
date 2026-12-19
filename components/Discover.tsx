@@ -1,6 +1,7 @@
 import { Text } from '@/components/Text';
 import { DiscoverCard } from '@/components/';
 import { DiscoverLinks } from '@/lib/data';
+import { getDelayClass } from '@/utils';
 
 export function Discover() {
   return (
@@ -9,8 +10,10 @@ export function Discover() {
         More about KDT
       </Text>
       <div className='grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4'>
-        {DiscoverLinks.map((card) => (
-          <DiscoverCard key={card.link} {...card} />
+        {DiscoverLinks.map((card, index) => (
+          <div key={card.link} className={`fade-in-from-bottom ${getDelayClass(index)}`}>
+            <DiscoverCard {...card} />
+          </div>
         ))}
       </div>
     </section>

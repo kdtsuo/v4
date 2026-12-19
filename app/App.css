@@ -20,6 +20,14 @@
     @apply opacity-80 hover:opacity-100;
   }
 
+  .fade-in-from-bottom {
+    @apply animate-in slide-in-from-bottom-10 fade-in fill-mode-both duration-500;
+  }
+
+  .fade-in-from-right {
+    @apply animate-in slide-in-from-right-10 fade-in fill-mode-both duration-500;
+  }
+
   /* Y2K backdrop from the KDT logo: baby-blue glow with halftone dots, fading out
      below the top of a section. */
   .y2k-sky {
@@ -30,8 +38,8 @@
   .y2k-sky::before {
     @apply pointer-events-none absolute inset-x-0 top-0 -z-10 h-144 opacity-50;
     content: '';
-    background: radial-gradient(circle, var(--halftone) 25%, transparent 27%) 0 0 / 14px
-      14px;
+    background: radial-gradient(circle, var(--halftone) 25%, transparent 27%) 0 0 / 11.2px
+      11.2px;
     mask-image: radial-gradient(ellipse at top right, black, transparent 70%);
   }
 

@@ -7,6 +7,7 @@ import { usePathname } from 'next/navigation';
 import { useTheme } from 'next-themes';
 import { useAuth, useToast } from '@/hooks';
 import { supabase } from '@/lib';
+import { getDelayClass } from '@/utils';
 import { Loader2, LogIn, LogOut, Menu, MoonIcon, SunIcon } from 'lucide-react';
 import {
   Button,
@@ -38,8 +39,10 @@ function ThemeToggle() {
       aria-label='Toggle theme'
       onClick={() => setTheme(resolvedTheme === 'dark' ? 'light' : 'dark')}
     >
-      <SunIcon className='dark:hidden' />
-      <MoonIcon className='hidden dark:block' />
+      <SunIcon className='transition-all dark:scale-0 dark:-rotate-90' />
+      <MoonIcon
+        className='absolute scale-0 rotate-90 transition-all dark:scale-100 dark:rotate-0'
+      />
     </Button>
   );
 }
@@ -246,6 +249,7 @@ export function Navbar() {
             width={64}
             height={64}
             className='size-14'
+            loading='eager'
           />
         </Link>
 
@@ -253,14 +257,19 @@ export function Navbar() {
           {/* Navigation Links - Desktop */}
           <div className='hidden items-center gap-2 lg:flex'>
             <div className='flex items-center gap-1'>
-              {items.map((item) => {
+              {items.map((item, index) => {
                 const path = item.toLowerCase();
                 const itemPath = path === 'home' ? '' : path;
                 const isActive =
                   pathname === `/${itemPath}` || (pathname === '/' && item === 'Home');
 
                 return (
-                  <Button key={item} asChild variant={isActive ? 'secondary' : 'ghost'}>
+                  <Button
+                    key={item}
+                    asChild
+                    variant={isActive ? 'secondary' : 'ghost'}
+                    className={`fade-in-from-right ${getDelayClass(index + 1)}`}
+                  >
                     <Link
                       href={`/${itemPath}`}
                       aria-current={isActive ? 'page' : undefined}
@@ -271,7 +280,10 @@ export function Navbar() {
                 );
               })}
             </div>
-            <div className='flex items-center'>
+            <div
+              className={`fade-in-from-right flex items-center
+                ${getDelayClass(items.length + 2)}`}
+            >
               <ThemeToggle />
               {authSection}
             </div>
@@ -283,7 +295,7 @@ export function Navbar() {
             {/* <LanguageSelector /> */}
             <Sheet open={open} onOpenChange={setOpen}>
               <SheetTrigger asChild>
-                <Button variant='ghost' size='icon' aria-label='Open menu'>
+                <Button variant='ghost' size='icon-lg' aria-label='Open menu'>
                   <Menu />
                 </Button>
               </SheetTrigger>
@@ -300,7 +312,7 @@ export function Navbar() {
                   </SheetTitle>
                 </SheetHeader>
                 <div
-                  className='mx-auto flex w-1/2 flex-col items-center justify-center
+                  className='flex w-full flex-col px-6 items-center justify-center
                     space-y-4 text-xl'
                 >
                   {items.map((item) => {
@@ -316,7 +328,7 @@ export function Navbar() {
                         asChild
                         variant={isActive ? 'secondary' : 'ghost'}
                         onClick={() => setOpen(false)}
-                        className='w-full justify-center text-lg'
+                        className='h-11 w-full justify-center text-lg'
                       >
                         <Link
                           href={`/${itemPath}`}
