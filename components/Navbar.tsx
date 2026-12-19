@@ -279,7 +279,6 @@ export function Navbar() {
 
           {/* Mobile Menu Button */}
           <div className='flex h-auto items-center gap-4 lg:hidden'>
-            <ThemeToggle />
             {/* turned off for now, just playing */}
             {/* <LanguageSelector /> */}
             <Sheet open={open} onOpenChange={setOpen}>
@@ -328,7 +327,10 @@ export function Navbar() {
                       </Button>
                     );
                   })}
-                  <div className='flex flex-col items-center gap-4'>{authSection}</div>
+                  <div className='flex items-center gap-2'>
+                    <ThemeToggle />
+                    {authSection}
+                  </div>
                   <div className='flex w-full justify-center'>
                     <IconLink links={linkIcons} />
                   </div>
