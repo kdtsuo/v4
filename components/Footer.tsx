@@ -1,27 +1,26 @@
-'use client';
-import { Card, CardContent } from '@/components/ui';
 import { Button } from '@/components/ui/button';
-import { getDelayClass } from '@/utils';
 import { SocialLinks } from '@/lib/data';
 import Image from 'next/image';
 import { ChevronRight } from 'lucide-react';
 import { Text } from '@/components/Text';
+import { getDelayClass } from '@/utils';
 
 export function Footer() {
   return (
-    <Card className='rounded-none py-10 text-left drop-shadow-lg fade-in border'>
-      <CardContent>
+    <footer className='border-t py-10'>
+      <div className='container mx-auto px-4'>
         <div className='flex justify-center items-center flex-col gap-4'>
           {/* Right: social links */}
           <div className='flex items-center md:justify-end flex-col md:flex-row gap-3
             flex-1'>
             {SocialLinks.map((link, index) => (
               <Button
-                key={index}
+                key={link.href}
                 variant='link'
                 size='sm'
                 asChild
-                className={`fade-in-from-bottom ${getDelayClass(index)} px-0 justify-end`}
+                className={`fade-in-from-bottom ${getDelayClass(index)} px-0
+                text-foreground max-md:h-10`}
               >
                 <a
                   href={link.href}
@@ -31,7 +30,7 @@ export function Footer() {
                 >
                   <Image
                     src={link.icon}
-                    alt={link.title}
+                    alt=''
                     width={16}
                     height={16}
                     className='size-4 not-dark:invert-100 dark:invert-0'
@@ -54,22 +53,32 @@ export function Footer() {
               <Text variant='muted' size='sm'>
                 built by
               </Text>
-              <a href='https://web8th.com' target='_blank' rel='noreferrer'>
+              <a
+                href='https://web8th.com'
+                target='_blank'
+                rel='noreferrer'
+                className='py-2'
+              >
                 <Image
                   src='/8th_svg.svg'
                   alt='Web8th'
                   width={48}
-                  height={48}
+                  height={30}
                   className='not-dark:invert-100'
                 />
               </a>
               <ChevronRight className='text-muted-foreground size-4' />
-              <a href='https://rinm.dev' target='_blank' rel='noreferrer'>
+              <a
+                href='https://rinm.dev'
+                target='_blank'
+                rel='noreferrer'
+                className='py-2'
+              >
                 <Image
                   src='/assets/img/rmlogo.png'
-                  alt='rmlogo'
+                  alt='Rin Meng'
                   width={48}
-                  height={48}
+                  height={27}
                   className='not-dark:invert-100'
                 />
               </a>
@@ -88,7 +97,7 @@ export function Footer() {
             </Text>
           </div>
         </div>
-      </CardContent>
-    </Card>
+      </div>
+    </footer>
   );
 }

@@ -2,17 +2,18 @@
 import { useEffect, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { Calendar, MapPin, ArrowRight, ExternalLink, Star } from 'lucide-react';
+import { Calendar, MapPin, ExternalLink, Star } from 'lucide-react';
 import { Text } from '@/components/Text';
 import { Spinner } from '@/components/ui/spinner';
 import { Alert, AlertDescription } from '@/components/ui/alert';
-import { getDelayClass } from '@/utils';
 import {
   getCachedRubricDescription,
   setCachedRubricDescription,
 } from '@/utils/rubricDescriptionCache';
 import type { ClubData, ClubEvent } from '@/types';
+import { getDelayClass } from '@/utils';
 import { ExpandableGridSection } from './ExpandableGridSection';
+import { MediaCard } from './MediaCard';
 import { Badge } from './ui/badge';
 import { Card, CardHeader, CardContent, CardFooter } from './ui/card';
 import {
@@ -89,11 +90,7 @@ function ReviewsSection() {
   if (loading) {
     return (
       <div className='mb-12 last:mb-0'>
-        <Text
-          variant='caption'
-          size='xs'
-          className='mb-4 text-center font-semibold uppercase tracking-[0.2em]'
-        >
+        <Text as='h3' variant='hd-md' className='mb-4'>
           Reviews
         </Text>
         <div className='flex justify-center py-8'>
@@ -107,15 +104,11 @@ function ReviewsSection() {
 
   return (
     <div className='mb-12 last:mb-0'>
-      <Text
-        variant='caption'
-        size='xs'
-        className='mb-4 text-center font-semibold uppercase tracking-[0.2em]'
-      >
+      <Text as='h3' variant='hd-md' className='mb-4'>
         Reviews
       </Text>
 
-      <div className='flex items-center justify-center gap-2 mb-4'>
+      <div className='mb-4 flex items-center gap-2'>
         <StarRating rating={Math.round(data.avgRating)} />
         <Text as='span' variant='default' size='sm' className='font-semibold'>
           {data.avgRating.toFixed(1)}
@@ -213,22 +206,11 @@ function EventDetailsDialog({ event, open }: { event: ClubEvent; open: boolean }
               className='w-full h-auto object-contain'
               sizes='(max-width: 640px) 100vw, 32rem'
             />
-            <div
-              className='absolute inset-0 bg-linear-to-t from-black/80 via-black/10
-                to-transparent'
-            />
             <Badge
-              className={`border border-white absolute left-4 top-4 rounded-full px-3 py-1
-                backdrop-blur-sm ${isFree ? 'bg-emerald-500/80' : 'bg-white/20'}`}
+              variant={isFree ? 'green' : 'default'}
+              className='absolute top-4 left-4'
             >
-              <Text
-                as='span'
-                variant='label'
-                size='xs'
-                className='font-semibold text-white'
-              >
-                {event.price}
-              </Text>
+              {event.price}
             </Badge>
           </div>
 
@@ -284,8 +266,7 @@ function EventDetailsDialog({ event, open }: { event: ClubEvent; open: boolean }
           </DialogClose>
           <Button asChild className='w-full sm:w-auto'>
             <Link href={event.link} target='_blank' rel='noopener noreferrer'>
-              {event.price === 'Free' ? 'Free on Rubric' : event.price + ' on Rubric'}
-              <ExternalLink size={14} />
+              <ExternalLink /> Get tickets on Rubric
             </Link>
           </Button>
         </CardFooter>
@@ -301,110 +282,29 @@ function EventCard({ event, index }: { event: ClubEvent; index: number }) {
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <button
-          type='button'
-          className={`group block h-full w-full text-left fade-in-from-bottom
-            ${getDelayClass(index)}`}
-        >
-          <div className='relative h-full min-h-70 overflow-hidden rounded-4xl shadow-lg'>
+        <MediaCard
+          className={`fade-in-from-bottom ${getDelayClass(index)}`}
+          title={event.title}
+          media={
             <Image
               src={event.image}
-              alt={event.title}
+              alt=''
               fill
-              className='object-cover object-center t200e group-hover:scale-105
-                brightness-50 group-hover:brightness-100'
-              sizes='(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 25vw'
+              className='t200e object-cover group-hover:scale-105'
+              sizes='(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw'
             />
-            <div
-              className='absolute inset-0 bg-linear-to-t from-black/90 via-black/30
-                to-black/10 transition-all duration-300 group-hover:from-black/75'
-            />
-
-            {!event.isPast && (
-              <div
-                className='absolute left-4 top-4 rounded-3xl bg-white/20 px-3 py-2
-                  text-center backdrop-blur-sm transition-all duration-300
-                  group-hover:bg-white/30'
-              >
-                <Text
-                  as='span'
-                  variant='label'
-                  size='lg'
-                  className='font-bold text-white tracking-wide'
-                >
-                  {event.day}
-                </Text>
-                <Text
-                  as='span'
-                  variant='label'
-                  size='xs'
-                  className='mt-1 block uppercase tracking-wide text-white'
-                >
-                  {event.month}
-                </Text>
-              </div>
-            )}
-
-            <Badge
-              className={`absolute right-4 top-4 rounded-full px-3 py-1 backdrop-blur-sm
-                ${isFree ? 'bg-emerald-500/80' : 'bg-white/20'}`}
-            >
-              <Text
-                as='span'
-                variant='label'
-                size='xs'
-                className='font-semibold text-white'
-              >
-                {event.price}
-              </Text>
-            </Badge>
-
-            <div className='absolute bottom-0 left-0 right-0 p-5'>
-              <div
-                className='transition-transform duration-300 translate-y-full
-                  group-hover:translate-y-0'
-              >
-                <Text variant='hd-md' className='text-white line-clamp-2'>
-                  {event.title}
-                </Text>
-              </div>
-
-              <div
-                className='mt-2 flex translate-y-2 flex-col gap-1 opacity-0 transition-all
-                  duration-300 group-hover:translate-y-0 group-hover:opacity-100'
-              >
-                <div className='flex items-center gap-1.5 text-gray-300'>
-                  <Calendar size={12} strokeWidth={2} className='shrink-0' />
-                  <Text as='span' variant='default' size='sm'>
-                    {event.date}
-                  </Text>
-                </div>
-                <div className='flex items-center gap-1.5 text-gray-300'>
-                  <MapPin size={12} strokeWidth={2} className='shrink-0' />
-                  <Text as='span' variant='default' size='sm' className='line-clamp-1'>
-                    {event.location}
-                  </Text>
-                </div>
-              </div>
-
-              <div
-                className='mt-3 flex translate-x-2 items-center gap-1 opacity-0
-                  transition-all duration-300 group-hover:translate-x-0
-                  group-hover:opacity-100'
-              >
-                <Text
-                  as='span'
-                  variant='label'
-                  size='xs'
-                  className='font-semibold text-white'
-                >
-                  View Event
-                </Text>
-                <ArrowRight size={14} className='text-white' />
-              </div>
-            </div>
-          </div>
-        </button>
+          }
+          badges={<Badge variant={isFree ? 'green' : 'default'}>{event.price}</Badge>}
+        >
+          <span className='flex items-center gap-1.5 text-sm text-muted-foreground'>
+            <Calendar className='size-4 shrink-0' />
+            {event.date}
+          </span>
+          <span className='flex items-center gap-1.5 text-sm text-muted-foreground'>
+            <MapPin className='size-4 shrink-0' />
+            <span className='line-clamp-1'>{event.location}</span>
+          </span>
+        </MediaCard>
       </DialogTrigger>
 
       <EventDetailsDialog event={event} open={open} />
@@ -419,12 +319,8 @@ function GoogleCalendarEmbed() {
   const frameClass = `absolute inset-0 h-full w-full rounded-3xl border-0
     dark:hue-rotate-180 dark:invert`;
   return (
-    <div className='mt-8 border-t pt-8'>
-      <Text
-        variant='caption'
-        size='xs'
-        className='mb-4 text-center font-semibold uppercase tracking-[0.2em]'
-      >
+    <div className='mt-12'>
+      <Text as='h3' variant='hd-md' className='mb-4'>
         Calendar
       </Text>
       {/* Mobile: agenda list (month grid is too cramped on narrow screens) */}
@@ -476,45 +372,36 @@ export function Events() {
   const { upcomingEvents } = events;
 
   return (
-    <section className='container mx-auto px-4 mb-4 mt-10'>
-      <Card className='p-4'>
-        <div className='fade-in-from-bottom text-center'>
-          <Text
-            variant='caption'
-            size='xs'
-            className='mb-1 font-semibold uppercase tracking-[0.2em]'
-          >
-            Happening
-          </Text>
-          <Text variant='hd-xl'>Events</Text>
+    <section className='container mx-auto mt-20 px-4'>
+      <Text variant='hd-xl' className='mb-6'>
+        Events
+      </Text>
+
+      {loading && (
+        <div className='flex min-h-[240px] items-center justify-center'>
+          <Spinner className='w-10 h-10' />
         </div>
+      )}
 
-        {loading && (
-          <div className='flex min-h-[240px] items-center justify-center'>
-            <Spinner className='w-10 h-10' />
-          </div>
-        )}
+      {!loading && error && (
+        <Alert variant='destructive'>
+          <AlertDescription>{error}</AlertDescription>
+        </Alert>
+      )}
 
-        {!loading && error && (
-          <Alert variant='destructive'>
-            <AlertDescription>{error}</AlertDescription>
-          </Alert>
-        )}
+      {!loading && !error && (
+        <>
+          <ExpandableGridSection
+            title='Upcoming Events'
+            items={upcomingEvents}
+            emptyMessage='No upcoming events'
+            renderCard={(event, index) => <EventCard event={event} index={index} />}
+          />
+          <ReviewsSection />
+        </>
+      )}
 
-        {!loading && !error && (
-          <>
-            <ExpandableGridSection
-              title='Upcoming Events'
-              items={upcomingEvents}
-              emptyMessage='No upcoming events'
-              renderCard={(event, i) => <EventCard event={event} index={i} />}
-            />
-            <ReviewsSection />
-          </>
-        )}
-
-        <GoogleCalendarEmbed />
-      </Card>
+      <GoogleCalendarEmbed />
     </section>
   );
 }

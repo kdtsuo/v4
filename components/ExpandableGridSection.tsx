@@ -31,19 +31,11 @@ export function ExpandableGridSection<T extends { id: string }>({
     return (
       <div className='mb-12 last:mb-0'>
         {title && (
-          <Text
-            variant='caption'
-            size='xs'
-            className='mb-4 text-center font-semibold uppercase tracking-[0.2em]'
-          >
+          <Text as='h3' variant='hd-md' className='mb-4'>
             {title}
           </Text>
         )}
-        <div className='border rounded-3xl border-dashed'>
-          <Text variant='default' className='py-8 text-center text-muted-foreground'>
-            {emptyMessage}
-          </Text>
-        </div>
+        <Text variant='muted'>{emptyMessage}</Text>
       </div>
     );
   }
@@ -53,33 +45,27 @@ export function ExpandableGridSection<T extends { id: string }>({
 
   return (
     <div className='mb-12 last:mb-0'>
-      <div className='mb-2 flex flex-col items-center gap-4 justify-center'>
+      <div className='mb-4 flex items-center justify-between gap-4'>
         {title && (
-          <Text
-            variant='caption'
-            size='xs'
-            className='font-semibold uppercase tracking-[0.2em]'
-          >
+          <Text as='h3' variant='hd-md'>
             {title}
           </Text>
         )}
-
         {hasMore && (
-          <Button type='button' onClick={() => setExpanded((e) => !e)}>
-            <Text
-              as='span'
-              variant='label'
-              size='xs'
-              className='font-semibold uppercase tracking-wide'
-            >
-              {expanded ? 'Show less' : 'Show more'}
-            </Text>
-            {expanded ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
+          <Button
+            type='button'
+            variant='outline'
+            className='ml-auto'
+            aria-expanded={expanded}
+            onClick={() => setExpanded((e) => !e)}
+          >
+            {expanded ? <ChevronUp /> : <ChevronDown />}
+            {expanded ? 'Show fewer' : `Show all ${items.length}`}
           </Button>
         )}
       </div>
 
-      <div className='grid auto-rows-70 grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3'>
+      <div className='grid grid-cols-1 gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-3'>
         {visibleItems.map((item, i) => (
           <Fragment key={item.id}>{renderCard(item, i)}</Fragment>
         ))}

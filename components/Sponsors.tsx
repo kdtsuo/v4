@@ -2,25 +2,18 @@
 
 import { useCallback, useEffect, useState } from 'react';
 import Image from 'next/image';
-import { useTheme } from 'next-themes';
-import {
-  ArrowRight,
-  Edit,
-  ExternalLink,
-  History,
-  ImageIcon,
-  Info,
-  MapPin,
-} from 'lucide-react';
+import { Edit, ExternalLink, History, ImageIcon, MapPin } from 'lucide-react';
 import { Text } from '@/components/Text';
 import { Spinner } from '@/components/ui/spinner';
 import { Alert, AlertDescription } from '@/components/ui/alert';
-import { getDelayClass } from '@/utils';
 import { getTimeSince, supabase } from '@/lib';
+import { getDelayClass } from '@/utils';
 import { FallbackSponsors } from '@/lib/data';
 import type { SponsorData } from '@/types';
+import { MediaCard } from '@/components/MediaCard';
+import { PageTitle } from '@/components/PageTitle';
 import * as SponsorActions from '@/components/SponsorActions';
-import { useAuth, useMediaQuery, useToast } from '@/hooks';
+import { useAuth, useToast } from '@/hooks';
 import {
   Badge,
   Button,
@@ -33,9 +26,6 @@ import {
   DialogContent,
   DialogTitle,
   DialogTrigger,
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
 } from '@/components/ui';
 
 function sponsorTenureSort(a: SponsorData, b: SponsorData) {
@@ -59,10 +49,6 @@ function tenureBadgeVariant(months: number) {
   if (months >= 8) return 'gold' as const;
   if (months >= 4) return 'platinum' as const;
   return 'silver' as const;
-}
-
-function sponsorCardDottedBg(theme: string | undefined) {
-  return `var(--bg-xless-dotted-${theme === 'dark' ? 'light' : 'dark'})`;
 }
 
 function tenureLabel(time: ReturnType<typeof getTimeSince>) {
@@ -124,30 +110,20 @@ function SponsorDetailsDialog({ sponsor }: { sponsor: SponsorData }) {
 
       <Card className='flex min-h-0 flex-1 flex-col gap-0 border-0 py-0'>
         <div className='min-h-0 flex-1 overflow-y-auto'>
-          <div className='relative flex min-h-48 items-center justify-center bg-muted p-8'>
+          <div className='relative flex min-h-48 items-center justify-center bg-white p-8'>
             <SponsorLogo
               src={sponsor.image}
               alt={sponsor.title}
               size={160}
               className='max-h-36 object-contain'
             />
-            <Badge
-              className='absolute top-4 left-4 rounded-full bg-amber-500/90 px-3 py-1
-                backdrop-blur-sm'
-            >
-              <Text
-                as='span'
-                variant='label'
-                size='xs'
-                className='font-semibold text-white'
-              >
-                {sponsor.text}
-              </Text>
-            </Badge>
           </div>
 
           <CardHeader className='border-b py-3 flex flex-col gap-2'>
             <Text variant='hd-md'>{sponsor.title}</Text>
+            <Text as='p' variant='label' size='sm'>
+              {sponsor.text}
+            </Text>
             <Badge variant={tenureBadgeVariant(time.months)}>
               <History size={12} />
               {tenureLabel(time)}
@@ -178,14 +154,12 @@ function SponsorDetailsDialog({ sponsor }: { sponsor: SponsorData }) {
           </DialogClose>
           <Button asChild variant='secondary' className='w-full sm:w-auto'>
             <a href={sponsor.maplink} target='_blank' rel='noopener noreferrer'>
-              Directions
-              <ExternalLink size={14} />
+              <MapPin /> Get directions
             </a>
           </Button>
           <Button asChild className='w-full sm:w-auto'>
             <a href={sponsor.websitelink} target='_blank' rel='noopener noreferrer'>
-              Visit Website
-              <ExternalLink size={14} />
+              <ExternalLink /> Visit website
             </a>
           </Button>
         </CardFooter>
@@ -205,9 +179,6 @@ function SponsorCard({
   isAdmin: boolean;
   onRefresh: () => void;
 }) {
-  const { theme } = useTheme();
-  const dottedBg = sponsorCardDottedBg(theme);
-
   return (
     <Dialog>
       <div className='relative h-full'>
@@ -234,83 +205,26 @@ function SponsorCard({
         )}
 
         <DialogTrigger asChild>
-          <button
-            type='button'
-            className={`group block h-full w-full text-left fade-in-from-bottom
-              ${getDelayClass(index)}`}
-          >
-            <div
-              className='relative h-full min-h-70 overflow-hidden rounded-4xl shadow-xl
-                shadow-black/25 border-muted border'
-            >
-              <div className='absolute inset-0' style={{ background: dottedBg }} />
-              <div className='absolute inset-0 flex items-center justify-center p-8'>
-                <SponsorLogo
-                  src={sponsor.image}
-                  alt={sponsor.title}
-                  size={192}
-                  className='t200e max-h-36 object-contain group-hover:scale-110'
-                />
-              </div>
-              <div
-                className='absolute inset-0 bg-linear-to-t from-black/90 via-black/30
-                  to-transparent transition-all duration-300 group-hover:from-black/75'
+          <MediaCard
+            className={`fade-in-from-bottom ${getDelayClass(index)}`}
+            title={sponsor.title}
+            // Always white: sponsor logos are drawn for light backgrounds.
+            mediaClassName='flex items-center justify-center border bg-white p-8'
+            media={
+              <SponsorLogo
+                src={sponsor.image}
+                alt={`${sponsor.title} logo`}
+                size={192}
+                className='t200e max-h-full w-auto object-contain group-hover:scale-110'
               />
-
-              <Badge
-                className='absolute top-4 left-4 rounded-full bg-amber-500/80 px-3 py-1
-                  backdrop-blur-sm transition-all duration-300
-                  group-hover:bg-amber-500/90'
-              >
-                <Text
-                  as='span'
-                  variant='label'
-                  size='xs'
-                  className='font-semibold text-white'
-                >
-                  {sponsor.text}
-                </Text>
-              </Badge>
-
-              <div className='absolute right-0 bottom-0 left-0 p-5'>
-                <div
-                  className='translate-y-full transition-transform duration-300
-                    group-hover:translate-y-0'
-                >
-                  <Text variant='hd-md' className='line-clamp-2 text-white'>
-                    {sponsor.title}
-                  </Text>
-                </div>
-
-                <div
-                  className='mt-2 flex translate-y-2 items-center gap-1.5 text-gray-300
-                    opacity-0 transition-all duration-300 group-hover:translate-y-0
-                    group-hover:opacity-100'
-                >
-                  <MapPin size={12} strokeWidth={2} className='shrink-0' />
-                  <Text as='span' variant='default' size='sm' className='line-clamp-1'>
-                    {sponsor.location}
-                  </Text>
-                </div>
-
-                <div
-                  className='mt-3 flex translate-x-2 items-center gap-1 opacity-0
-                    transition-all duration-300 group-hover:translate-x-0
-                    group-hover:opacity-100'
-                >
-                  <Text
-                    as='span'
-                    variant='label'
-                    size='xs'
-                    className='font-semibold text-white'
-                  >
-                    View Details
-                  </Text>
-                  <ArrowRight size={14} className='text-white' />
-                </div>
-              </div>
-            </div>
-          </button>
+            }
+            badges={<Badge>{sponsor.text}</Badge>}
+          >
+            <span className='flex items-center gap-1.5 text-sm text-muted-foreground'>
+              <MapPin className='size-4 shrink-0' />
+              <span className='line-clamp-1'>{sponsor.location}</span>
+            </span>
+          </MediaCard>
         </DialogTrigger>
       </div>
 
@@ -324,11 +238,11 @@ function FeaturedSponsor({ sponsor }: { sponsor: SponsorData }) {
 
   return (
     <section className='container mx-auto mb-4 px-4'>
-      <Card className='fade-in-from-bottom p-6 shadow-xl shadow-black/20 md:p-8'>
+      <Card className='fade-in-from-bottom p-6 [animation-delay:300ms] md:p-8'>
         <div className='flex flex-col items-center gap-6 md:flex-row md:items-center'>
           <div
-            className='bg-muted/30 flex size-44 shrink-0 items-center justify-center
-              rounded-4xl p-4 md:size-56'
+            className='flex size-44 shrink-0 items-center justify-center rounded-xl
+              bg-white p-4 md:size-56'
           >
             <SponsorLogo
               src={sponsor.image}
@@ -342,7 +256,9 @@ function FeaturedSponsor({ sponsor }: { sponsor: SponsorData }) {
             <Badge variant='gold' className='mb-3'>
               Top Sponsor
             </Badge>
-            <Text variant='hd-lg'>{sponsor.title}</Text>
+            <Text as='h2' variant='hd-lg'>
+              {sponsor.title}
+            </Text>
             <Text variant='muted' size='sm' className='mt-2'>
               Thank you for supporting us for{' '}
               <span className='text-foreground font-semibold'>
@@ -355,9 +271,9 @@ function FeaturedSponsor({ sponsor }: { sponsor: SponsorData }) {
                 )}
               </span>
             </Text>
-            <Badge className='mt-3 bg-amber-500/90 text-white hover:bg-amber-500/90'>
+            <Text as='p' variant='label' className='mt-3'>
               {sponsor.text}
-            </Badge>
+            </Text>
 
             <div
               className='mt-5 flex flex-col justify-center gap-3 sm:flex-row
@@ -365,13 +281,12 @@ function FeaturedSponsor({ sponsor }: { sponsor: SponsorData }) {
             >
               <Button asChild>
                 <a href={sponsor.websitelink} target='_blank' rel='noopener noreferrer'>
-                  Visit Website
-                  <ExternalLink size={14} />
+                  <ExternalLink /> Visit website
                 </a>
               </Button>
               <Button asChild variant='secondary'>
                 <a href={sponsor.maplink} target='_blank' rel='noopener noreferrer'>
-                  <MapPin size={14} />
+                  <MapPin />
                   {sponsor.location}
                 </a>
               </Button>
@@ -384,58 +299,35 @@ function FeaturedSponsor({ sponsor }: { sponsor: SponsorData }) {
 }
 
 function SponsorTierSection({
-  caption,
   title,
-  tooltip,
+  description,
   sponsors,
   isAdmin,
   onRefresh,
-  isMobile,
   emptyMessage,
 }: {
-  caption?: string;
   title: string;
-  tooltip: string;
+  description: string;
   sponsors: SponsorData[];
   isAdmin: boolean;
   onRefresh: () => void;
-  isMobile: boolean;
   emptyMessage: string;
 }) {
   return (
     <div className='mb-10 last:mb-0'>
       <div className='mb-4'>
-        <Text
-          variant='caption'
-          size='xs'
-          className='mb-1 font-semibold uppercase tracking-[0.2em]'
-        >
-          {caption}
+        <Text as='h3' variant='hd-md'>
+          {title}
         </Text>
-        <div className='flex items-center gap-2'>
-          <Text variant='hd-md'>{title}</Text>
-          <Tooltip>
-            <TooltipTrigger asChild>
-              <button type='button' className='text-muted-foreground inline-flex'>
-                <Info size={16} />
-              </button>
-            </TooltipTrigger>
-            <TooltipContent side={isMobile ? 'top' : 'right'} align='center'>
-              {tooltip}
-            </TooltipContent>
-          </Tooltip>
-        </div>
+        <Text variant='muted' size='sm'>
+          {description}
+        </Text>
       </div>
 
       {sponsors.length === 0 ? (
-        <div
-          className='text-muted-foreground rounded-3xl border border-dashed p-8
-            text-center'
-        >
-          {emptyMessage}
-        </div>
+        <Text variant='muted'>{emptyMessage}</Text>
       ) : (
-        <div className='grid auto-rows-70 grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3'>
+        <div className='grid grid-cols-1 gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-3'>
           {sponsors.map((sponsor, index) => (
             <SponsorCard
               key={sponsor.id ?? sponsor.title}
@@ -454,7 +346,6 @@ function SponsorTierSection({
 export function Sponsors() {
   const { user } = useAuth();
   const { toast } = useToast();
-  const isMobile = useMediaQuery('(max-width: 768px)');
   const [isLoading, setIsLoading] = useState(true);
   const [sponsors, setSponsors] = useState<SponsorData[]>([]);
   const [error, setError] = useState(false);
@@ -512,18 +403,11 @@ export function Sponsors() {
 
   return (
     <>
-      <div className='fade-in-from-bottom mb-8 px-4 text-center'>
-        <Text
-          variant='caption'
-          size='xs'
-          className='mb-1 font-semibold uppercase tracking-[0.2em]'
-        >
-          People who support us
-        </Text>
-        <Text variant='hd-xl'>Sponsors & Member Perks</Text>
-        <Text variant='muted' size='sm' className='mx-auto mt-2 max-w-lg'>
-          Local businesses supporting KDT. Show your membership for exclusive discounts
-        </Text>
+      <div className='container mx-auto mb-10 px-4'>
+        <PageTitle
+          title='Sponsors and member perks'
+          description='Local businesses that support KDT. Show your membership at checkout to get the discount.'
+        />
       </div>
 
       {isLoading && (
@@ -545,58 +429,46 @@ export function Sponsors() {
       {!isLoading && topSponsor && <FeaturedSponsor sponsor={topSponsor} />}
 
       {!isLoading && (
-        <section className='container mx-auto mb-4 px-4'>
-          <Card className='p-4'>
-            <div className='fade-in-from-bottom mb-6 text-center'>
-              <Text
-                variant='caption'
-                size='xs'
-                className='mb-1 font-semibold uppercase tracking-[0.2em]'
-              >
-                Our Partners
-              </Text>
-              <Text variant='hd-xl'>All Sponsors</Text>
+        <section className='container mx-auto mt-16 px-4'>
+          <Text variant='hd-xl' className='mb-6'>
+            All sponsors
+          </Text>
+
+          {user && (
+            <div className='mb-6 flex'>
+              <SponsorActions.AddEditSponsorDialog
+                mode='add'
+                onSponsorSaved={fetchSponsors}
+              />
             </div>
+          )}
 
-            {user && (
-              <div className='mb-6 flex justify-center'>
-                <SponsorActions.AddEditSponsorDialog
-                  mode='add'
-                  onSponsorSaved={fetchSponsors}
-                />
-              </div>
-            )}
+          <SponsorTierSection
+            title='Way Paver Sponsors'
+            description='Our most dedicated sponsors who have been with us for 8 or more months.'
+            sponsors={legacySponsors}
+            isAdmin={!!user}
+            onRefresh={fetchSponsors}
+            emptyMessage='No Way Paver sponsors yet.'
+          />
 
-            <SponsorTierSection
-              title='Way Paver Sponsors'
-              tooltip='Our most dedicated sponsors who have been with us for 8 or more months.'
-              sponsors={legacySponsors}
-              isAdmin={!!user}
-              onRefresh={fetchSponsors}
-              isMobile={isMobile}
-              emptyMessage='No Way Paver sponsors yet.'
-            />
+          <SponsorTierSection
+            title='Rising Stars Sponsors'
+            description='Sponsors who have been with us for 4–7 months.'
+            sponsors={veteranSponsors}
+            isAdmin={!!user}
+            onRefresh={fetchSponsors}
+            emptyMessage='No Rising Stars sponsors yet.'
+          />
 
-            <SponsorTierSection
-              title='Rising Stars Sponsors'
-              tooltip='Sponsors who have been with us for 4–7 months.'
-              sponsors={veteranSponsors}
-              isAdmin={!!user}
-              onRefresh={fetchSponsors}
-              isMobile={isMobile}
-              emptyMessage='No Rising Stars sponsors yet.'
-            />
-
-            <SponsorTierSection
-              title='Debut Sponsors'
-              tooltip='Sponsors who joined us within the last 4 months.'
-              sponsors={newSponsors}
-              isAdmin={!!user}
-              onRefresh={fetchSponsors}
-              isMobile={isMobile}
-              emptyMessage='No debut sponsors yet.'
-            />
-          </Card>
+          <SponsorTierSection
+            title='Debut Sponsors'
+            description='Sponsors who joined us within the last 4 months.'
+            sponsors={newSponsors}
+            isAdmin={!!user}
+            onRefresh={fetchSponsors}
+            emptyMessage='No debut sponsors yet.'
+          />
         </section>
       )}
     </>

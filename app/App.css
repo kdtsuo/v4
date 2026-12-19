@@ -12,47 +12,12 @@
     @apply transition-all duration-200 ease-in-out;
   }
 
-  .t500e {
-    @apply transition-all duration-500 ease-in-out;
-  }
-  .navbar-link {
-    @apply rounded-lg px-4 py-2 font-medium text-white;
-  }
-
-  .glass-slate {
-    @apply bg-slate-800 shadow-lg backdrop-blur-xl backdrop-filter;
-  }
-
-  .glass {
-    @apply drop-shadow-lg backdrop-blur-md backdrop-filter;
-  }
-
-  .btn {
-    @apply rounded-md px-2 py-2 text-lg font-medium text-white;
-  }
-
-  .zoomin-sm {
-    @apply hover:scale-110;
-  }
-
-  .zoomin-md {
-    @apply hover:scale-125;
-  }
-
-  .mp3 {
-    @apply m-3 p-3;
-  }
-
   .nudgeup {
     @apply hover:-translate-y-2;
   }
 
   .fadein80 {
     @apply opacity-80 hover:opacity-100;
-  }
-
-  .fade-in {
-    @apply animate-fade-in;
   }
 
   .fade-in-from-bottom {
@@ -63,12 +28,29 @@
     @apply animate-in slide-in-from-right-10 fade-in fill-mode-both duration-500;
   }
 
-  .fade-in-from-left {
-    @apply animate-in slide-in-from-left-10 fade-in fill-mode-both duration-500;
+  /* Y2K backdrop from the KDT logo: baby-blue glow with halftone dots, fading out
+     below the top of a section. */
+  .y2k-sky {
+    @apply relative isolate;
+    background: linear-gradient(var(--glow), transparent 40rem);
   }
 
-  .fade-in-from-top {
-    @apply animate-in slide-in-from-top-10 fade-in fill-mode-both duration-500;
+  .y2k-sky::before {
+    @apply pointer-events-none absolute inset-x-0 top-0 -z-10 h-144 opacity-50;
+    content: '';
+    background: radial-gradient(circle, var(--halftone) 25%, transparent 27%) 0 0 / 11.2px
+      11.2px;
+    mask-image: radial-gradient(ellipse at top right, black, transparent 70%);
+  }
+
+  /* White letters with a blue outline, like the logo. Without paint-order the stroke
+     would cover the letters, so older browsers keep the plain text color. */
+  @supports (paint-order: stroke fill) {
+    .logo-lettering {
+      color: white;
+      -webkit-text-stroke: 0.12em var(--chart-3);
+      paint-order: stroke fill;
+    }
   }
 
   .rubric-description {
@@ -154,6 +136,8 @@
 
   --font-sans: var(--font-sans);
 
+  --font-display: var(--font-shrikhand);
+
   --radius-2xl: calc(var(--radius) * 1.8);
 
   --radius-3xl: calc(var(--radius) * 2.2);
@@ -173,13 +157,17 @@
   }
 }
 
+/* shadcn "sky" theme on the zinc base, picked to match the KDT logo (#b9e6ff, #38b6ff). */
 :root {
+  /* sky-200 and white: the logo background and its dots */
+  --glow: oklch(0.901 0.058 230.902);
+  --halftone: oklch(1 0 0);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.141 0.005 285.823);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.141 0.005 285.823);
-  --primary: oklch(0.525 0.223 3.958);
-  --primary-foreground: oklch(0.971 0.014 343.198);
+  --primary: oklch(0.5 0.134 242.749);
+  --primary-foreground: oklch(0.977 0.013 236.62);
   --secondary: oklch(0.967 0.001 286.375);
   --secondary-foreground: oklch(0.21 0.006 285.885);
   --muted: oklch(0.967 0.001 286.375);
@@ -191,67 +179,20 @@
   --border: oklch(0.92 0.004 286.32);
   --input: oklch(0.92 0.004 286.32);
   --ring: oklch(0.705 0.015 286.067);
-  --chart-1: oklch(0.823 0.12 346.018);
-  --chart-2: oklch(0.656 0.241 354.308);
-  --chart-3: oklch(0.592 0.249 0.584);
-  --chart-4: oklch(0.525 0.223 3.958);
-  --chart-5: oklch(0.459 0.187 3.815);
+  --chart-1: oklch(0.828 0.111 230.318);
+  --chart-2: oklch(0.685 0.169 237.323);
+  --chart-3: oklch(0.588 0.158 241.966);
+  --chart-4: oklch(0.5 0.134 242.749);
+  --chart-5: oklch(0.443 0.11 240.79);
   --radius: 0.625rem;
   --sidebar: oklch(0.985 0 0);
   --sidebar-foreground: oklch(0.141 0.005 285.823);
-  --sidebar-primary: oklch(0.592 0.249 0.584);
-  --sidebar-primary-foreground: oklch(0.971 0.014 343.198);
+  --sidebar-primary: oklch(0.588 0.158 241.966);
+  --sidebar-primary-foreground: oklch(0.977 0.013 236.62);
   --sidebar-accent: oklch(0.967 0.001 286.375);
   --sidebar-accent-foreground: oklch(0.21 0.006 285.885);
   --sidebar-border: oklch(0.92 0.004 286.32);
   --sidebar-ring: oklch(0.705 0.015 286.067);
-
-  --bg-dotted-dark: radial-gradient(
-      color-mix(in oklch, var(--primary) 50%, transparent) 1%,
-      transparent 1px
-    )
-    0 0 / 20px 20px;
-  --bg-dotted-light: radial-gradient(
-      color-mix(in oklch, var(--primary) 50%, transparent) 5%,
-      transparent 1px
-    )
-    0 0 / 20px 20px;
-
-  --bg-more-dotted-dark: radial-gradient(
-      color-mix(in oklch, var(--primary) 50%, transparent) 1%,
-      transparent 1px
-    )
-    0 0 / 15px 15px;
-
-  --bg-more-dotted-light: radial-gradient(
-      color-mix(in oklch, var(--primary) 50%, transparent) 5%,
-      transparent 1px
-    )
-    0 0 / 15px 15px;
-
-  --bg-less-dotted-dark: radial-gradient(
-      color-mix(in oklch, var(--primary) 50%, transparent) 1%,
-      transparent 1px
-    )
-    0 0 / 30px 30px;
-
-  --bg-less-dotted-light: radial-gradient(
-      color-mix(in oklch, var(--primary) 50%, transparent) 5%,
-      transparent 1px
-    )
-    0 0 / 30px 30px;
-
-  --bg-xless-dotted-dark: radial-gradient(
-      color-mix(in oklch, var(--primary) 50%, transparent) 1%,
-      transparent 1px
-    )
-    0 0 / 40px 40px;
-
-  --bg-xless-dotted-light: radial-gradient(
-      color-mix(in oklch, var(--primary) 50%, transparent) 5%,
-      transparent 1px
-    )
-    0 0 / 40px 40px;
 
   --background: oklch(1 0 0);
 
@@ -259,14 +200,17 @@
 }
 
 .dark {
+  /* sky-950 and sky-700: the same backdrop at night */
+  --glow: oklch(0.293 0.066 243.157);
+  --halftone: oklch(0.5 0.134 242.749);
   --background: oklch(0.141 0.005 285.823);
   --foreground: oklch(0.985 0 0);
   --card: oklch(0.21 0.006 285.885);
   --card-foreground: oklch(0.985 0 0);
   --popover: oklch(0.21 0.006 285.885);
   --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.459 0.187 3.815);
-  --primary-foreground: oklch(0.971 0.014 343.198);
+  --primary: oklch(0.443 0.11 240.79);
+  --primary-foreground: oklch(0.977 0.013 236.62);
   --secondary: oklch(0.274 0.006 286.033);
   --secondary-foreground: oklch(0.985 0 0);
   --muted: oklch(0.274 0.006 286.033);
@@ -278,19 +222,30 @@
   --border: oklch(1 0 0 / 10%);
   --input: oklch(1 0 0 / 15%);
   --ring: oklch(0.552 0.016 285.938);
-  --chart-1: oklch(0.823 0.12 346.018);
-  --chart-2: oklch(0.656 0.241 354.308);
-  --chart-3: oklch(0.592 0.249 0.584);
-  --chart-4: oklch(0.525 0.223 3.958);
-  --chart-5: oklch(0.459 0.187 3.815);
+  --chart-1: oklch(0.828 0.111 230.318);
+  --chart-2: oklch(0.685 0.169 237.323);
+  --chart-3: oklch(0.588 0.158 241.966);
+  --chart-4: oklch(0.5 0.134 242.749);
+  --chart-5: oklch(0.443 0.11 240.79);
   --sidebar: oklch(0.21 0.006 285.885);
   --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.656 0.241 354.308);
-  --sidebar-primary-foreground: oklch(0.971 0.014 343.198);
+  --sidebar-primary: oklch(0.685 0.169 237.323);
+  --sidebar-primary-foreground: oklch(0.293 0.066 243.157);
   --sidebar-accent: oklch(0.274 0.006 286.033);
   --sidebar-accent-foreground: oklch(0.985 0 0);
   --sidebar-border: oklch(1 0 0 / 10%);
   --sidebar-ring: oklch(0.552 0.016 285.938);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 /* Hide number input spinners for Chrome, Safari, Edge, Opera */

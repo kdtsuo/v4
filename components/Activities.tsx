@@ -1,6 +1,5 @@
 'use client';
 import Image from 'next/image';
-import { useTheme } from 'next-themes';
 import {
   Carousel,
   CarouselContent,
@@ -8,8 +7,8 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from '@/components/ui';
-import { getDelayClass } from '@/utils';
 import { Text } from '@/components/Text';
+import { getDelayClass } from '@/utils';
 
 interface ActivityProps {
   images: string[];
@@ -23,11 +22,10 @@ function Activity({ images, title, text, index }: ActivityProps) {
 
   return (
     <div
-      className={`fade-in-from-bottom ${getDelayClass(index)} flex flex-col
-        overflow-hidden border rounded-4xl shadow-lg lg:h-[420px] lg:flex-row
-        ${isReverse ? 'lg:flex-row-reverse' : ''}`}
+      className={`fade-in-from-bottom ${getDelayClass(index)} flex flex-col gap-6
+        lg:flex-row lg:items-center lg:gap-12 ${isReverse ? 'lg:flex-row-reverse' : ''}`}
     >
-      <div className='relative w-full lg:w-3/5'>
+      <div className='relative w-full overflow-hidden rounded-xl lg:w-3/5'>
         <Carousel className='h-full w-full'>
           <CarouselContent>
             {images.map((img, i) => (
@@ -48,27 +46,22 @@ function Activity({ images, title, text, index }: ActivityProps) {
           {images.length > 1 && (
             <>
               <CarouselPrevious
-                className='left-4 border-white/30 bg-black/30 text-white backdrop-blur-sm
-                  hover:bg-black/50 hover:text-white'
+                className='left-4 border-white/30 bg-black/60 text-white hover:bg-black/80
+                  hover:text-white'
               />
               <CarouselNext
-                className='right-4 border-white/30 bg-black/30 text-white backdrop-blur-sm
-                  hover:bg-black/50 hover:text-white'
+                className='right-4 border-white/30 bg-black/60 text-white
+                  hover:bg-black/80 hover:text-white'
               />
             </>
           )}
         </Carousel>
       </div>
 
-      <div className='flex w-full flex-col justify-center gap-4 bg-card p-8 lg:w-2/5'>
-        <Text
-          variant='caption'
-          size='xs'
-          className='font-semibold uppercase tracking-[0.2em]'
-        >
-          Activity 0{index + 1}
+      <div className='flex w-full flex-col gap-3 lg:w-2/5'>
+        <Text as='h3' variant='hd-lg'>
+          {title}
         </Text>
-        <Text variant='hd-lg'>{title}</Text>
         <Text variant='muted' className='leading-relaxed'>
           {text}
         </Text>
@@ -78,13 +71,11 @@ function Activity({ images, title, text, index }: ActivityProps) {
 }
 
 export function Activities() {
-  const { theme } = useTheme();
-
   const activities = [
     {
       images: ['/assets/img/stock/dancepractice.png'],
       title: 'Dance Workshops',
-      text: 'We provide drop-in dance classes for the general public and extra dance practices for performance groups! Learn from experienced instructors in a fun, supportive environment.',
+      text: 'Drop-in dance classes open to everyone, plus extra practices for performance groups.',
     },
     {
       images: [
@@ -93,34 +84,23 @@ export function Activities() {
         '/assets/img/stock/events3.jpeg',
       ],
       title: 'K-Pop Events',
-      text: 'We host K-pop related events including random dance challenges, watch parties, karaokes, and other activities that promote K-pop and Korean culture!',
+      text: 'Random dance challenges, watch parties, karaoke and other activities that share K-pop and Korean culture.',
     },
     {
       images: ['/assets/img/stock/showcase.jpeg'],
       title: 'K-Fest Showcase',
-      text: 'Annually, we host K-pop dance concerts to showcase our dance skills and creativity! Join us for an unforgettable experience celebrating K-pop performance.',
+      text: 'Our annual K-pop dance concert, performed by the team.',
     },
   ];
 
   return (
-    <section
-      style={{
-        background: `var(--bg-less-dotted-${theme === 'dark' ? 'dark' : 'light'})`,
-      }}
-    >
-      <div className='container mx-auto py-10 px-4'>
-        <div className='fade-in-from-bottom mb-10 text-center'>
-          <Text
-            variant='caption'
-            size='xs'
-            className='mb-1 font-semibold uppercase tracking-[0.2em]'
-          >
-            What We Do
-          </Text>
-          <Text variant='hd-xl'>Activities</Text>
-        </div>
+    <section className='y2k-sky'>
+      <div className='container mx-auto px-4 py-16'>
+        <Text variant='hd-xl' className='mb-8'>
+          What we do
+        </Text>
 
-        <div className='flex flex-col gap-6'>
+        <div className='flex flex-col gap-16'>
           {activities.map((activity, index) => (
             <Activity
               key={index}

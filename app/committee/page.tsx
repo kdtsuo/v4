@@ -1,11 +1,10 @@
 'use client';
 import { useCallback, useEffect, useState } from 'react';
-import { useTheme } from 'next-themes';
 import { useAuth, useToast } from '@/hooks';
 import { FallbackCommittee } from '@/lib/data/';
 import { supabase } from '@/lib';
 import type { TeamMember } from '@/types';
-import { Edit, Loader2 } from 'lucide-react';
+import { Edit } from 'lucide-react';
 import {
   Avatar,
   AvatarFallback,
@@ -14,11 +13,13 @@ import {
   Button,
   Card,
   CardContent,
+  Spinner,
 } from '@/components/ui';
 import * as CommitteeAction from '@/components/CommitteeActions';
 import Image from 'next/image';
-import { getDelayClass } from '@/utils';
+import { PageTitle } from '@/components/PageTitle';
 import { Text } from '@/components/Text';
+import { getDelayClass } from '@/utils';
 
 const instagramIcon = '/assets/img/icons/instagram.svg';
 const linkedinIcon = '/assets/img/icons/linkedin.svg';
@@ -45,7 +46,6 @@ function MemberAvatar({ member }: { member: TeamMember }) {
 }
 
 export default function Committee() {
-  const { theme } = useTheme();
   const { user } = useAuth();
   const { toast } = useToast();
   const [isLoading, setIsLoading] = useState(true);
@@ -106,32 +106,16 @@ export default function Committee() {
   });
 
   return (
-    <div className='animate-fade-in overflow-x-hidden'>
-      <section
-        className='min-h-screen pb-12 pt-28'
-        style={{
-          background: `var(--bg-dotted-${theme === 'dark' ? 'dark' : 'light'})`,
-        }}
-      >
-        <div className='container mx-auto px-4 pt-10'>
-          {/* Section header */}
-          <div className='fade-in-from-bottom mb-10 text-center'>
-            <Text
-              variant='caption'
-              size='xs'
-              className='mb-1 font-semibold uppercase tracking-[0.2em]'
-            >
-              Our Team
-            </Text>
-            <Text variant='hd-xl'>Meet KDT</Text>
-            <Text variant='muted' className='mt-3'>
-              Here&apos;s our amazing team that makes everything impossible possible!
-            </Text>
+    <div className='animate-fade-in y2k-sky'>
+      <section className='min-h-screen pt-28 pb-16 md:pt-32'>
+        <div className='container mx-auto px-4'>
+          <div className='mb-10'>
+            <PageTitle title='Meet the committee' description='The people who run KDT.' />
           </div>
 
           {/* Admin — add member */}
           {user && (
-            <div className='fade-in-from-bottom mb-6 flex justify-center'>
+            <div className='mb-6 flex'>
               <CommitteeAction.AddEditMemberDialog
                 mode='add'
                 onMemberSaved={fetchTeamMembers}
@@ -142,10 +126,10 @@ export default function Committee() {
           {/* Grid */}
           {isLoading ? (
             <div className='flex min-h-[200px] items-center justify-center'>
-              <Loader2 className='size-10 animate-spin text-muted-foreground' />
+              <Spinner className='size-10' />
             </div>
           ) : (
-            <div className='grid grid-cols-1 gap-4 lg:grid-cols-4'>
+            <div className='grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4'>
               {sortedMembers.map((member, index) => (
                 <MemberCard
                   key={member.id}
@@ -180,10 +164,7 @@ function MemberCard({
   const displayBio = member.bio || member.instagram_bio;
 
   return (
-    <Card
-      key={member.id}
-      className={`fade-in-from-bottom ${getDelayClass(index)} relative`}
-    >
+    <Card className={`fade-in-from-bottom ${getDelayClass(index)} relative`}>
       {isAdmin && (
         <div className='absolute right-2 top-2 z-10 flex gap-1.5'>
           <CommitteeAction.AddEditMemberDialog
@@ -212,7 +193,7 @@ function MemberCard({
         <MemberAvatar member={member} />
 
         <div className='flex min-w-0 flex-col items-center gap-1'>
-          <Text variant='hd-lg' className='leading-tight'>
+          <Text as='h2' variant='hd-sm' className='leading-tight'>
             {member.full_name}
           </Text>
 
@@ -248,8 +229,8 @@ function MemberSocialLinks({ member }: { member: TeamMember }) {
   return (
     <div className='mt-1 flex shrink-0 gap-1'>
       {member.instagram_url && (
-        <a href={member.instagram_url} target='_blank' rel='noopener noreferrer'>
-          <Button size='icon' variant='outline' className='rounded-full'>
+        <Button asChild size='icon' variant='outline'>
+          <a href={member.instagram_url} target='_blank' rel='noopener noreferrer'>
             <Image
               src={instagramIcon}
               alt='Instagram'
@@ -257,12 +238,12 @@ function MemberSocialLinks({ member }: { member: TeamMember }) {
               height={16}
               className='invert-100 not-dark:invert-0'
             />
-          </Button>
-        </a>
+          </a>
+        </Button>
       )}
       {member.linkedin_url && (
-        <a href={member.linkedin_url} target='_blank' rel='noopener noreferrer'>
-          <Button size='icon' variant='outline' className='rounded-full'>
+        <Button asChild size='icon' variant='outline'>
+          <a href={member.linkedin_url} target='_blank' rel='noopener noreferrer'>
             <Image
               src={linkedinIcon}
               alt='LinkedIn'
@@ -270,12 +251,12 @@ function MemberSocialLinks({ member }: { member: TeamMember }) {
               height={16}
               className='invert-100 not-dark:invert-0'
             />
-          </Button>
-        </a>
+          </a>
+        </Button>
       )}
       {member.github_url && (
-        <a href={member.github_url} target='_blank' rel='noopener noreferrer'>
-          <Button size='icon' variant='outline' className='rounded-full'>
+        <Button asChild size='icon' variant='outline'>
+          <a href={member.github_url} target='_blank' rel='noopener noreferrer'>
             <Image
               src={githubIcon}
               alt='GitHub'
@@ -283,8 +264,8 @@ function MemberSocialLinks({ member }: { member: TeamMember }) {
               height={16}
               className='invert-100 not-dark:invert-0'
             />
-          </Button>
-        </a>
+          </a>
+        </Button>
       )}
     </div>
   );

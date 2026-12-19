@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Geist, Geist_Mono, Inter } from 'next/font/google';
+import { Inter, Shrikhand } from 'next/font/google';
 import { ThemeProvider } from 'next-themes';
 import './App.css';
 import { AuthProvider, ToastProvider } from '@/contexts';
@@ -14,14 +14,11 @@ import { cn } from '@/lib/utils';
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-sans' });
 
-const geistSans = Geist({
-  variable: '--font-geist-sans',
+// Page and section titles: the closest match to the lettering in the KDT logo.
+const shrikhand = Shrikhand({
+  weight: '400',
   subsets: ['latin'],
-});
-
-const geistMono = Geist_Mono({
-  variable: '--font-geist-mono',
-  subsets: ['latin'],
+  variable: '--font-shrikhand',
 });
 
 export const metadata: Metadata = {
@@ -51,14 +48,18 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang='en' className={cn('font-sans', inter.variable)}>
-      <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
+    <html
+      lang='en'
+      className={cn('font-sans', inter.variable, shrikhand.variable)}
+      suppressHydrationWarning
+    >
+      <body className='antialiased'>
         <AuthProvider>
-          <ThemeProvider attribute='class' defaultTheme='dark' enableSystem={false}>
+          <ThemeProvider attribute='class' defaultTheme='system' enableSystem>
             <ToastProvider>
               <TooltipProvider>
-                {children}
                 <Navbar />
+                {children}
                 <Footer />
                 <Toaster />
                 <Analytics />

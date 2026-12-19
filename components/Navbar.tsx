@@ -7,6 +7,7 @@ import { usePathname } from 'next/navigation';
 import { useTheme } from 'next-themes';
 import { useAuth, useToast } from '@/hooks';
 import { supabase } from '@/lib';
+import { getDelayClass } from '@/utils';
 import { Loader2, LogIn, LogOut, Menu, MoonIcon, SunIcon } from 'lucide-react';
 import {
   Button,
@@ -26,27 +27,23 @@ import {
   SheetTrigger,
 } from '@/components/ui';
 import { IconLink } from './IconLink';
-import { getDelayClass } from '@/utils';
 
-function ThemeToggle({ className = '' }: { className?: string }) {
-  const { theme, setTheme } = useTheme();
+function ThemeToggle() {
+  // resolvedTheme, because theme is 'system' until the visitor picks one.
+  const { resolvedTheme, setTheme } = useTheme();
 
   return (
-    <div
-      role='button'
-      className={`flex rounded-full p-2 outline ${className} bg-white`}
-      onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')}
+    <Button
+      variant='ghost'
+      size='icon'
+      aria-label='Toggle theme'
+      onClick={() => setTheme(resolvedTheme === 'dark' ? 'light' : 'dark')}
     >
-      <SunIcon
-        className='h-[1.2rem] w-[1.2rem] scale-100 rotate-0 transition-all dark:scale-0
-          dark:-rotate-90'
-      />
+      <SunIcon className='transition-all dark:scale-0 dark:-rotate-90' />
       <MoonIcon
-        className='absolute h-[1.2rem] w-[1.2rem] scale-0 rotate-90 transition-all
-          text-black dark:scale-100 dark:rotate-0'
+        className='absolute scale-0 rotate-90 transition-all dark:scale-100 dark:rotate-0'
       />
-      <span className='sr-only'>Toggle theme</span>
-    </div>
+    </Button>
   );
 }
 
@@ -90,7 +87,7 @@ function LoginDialog() {
   return (
     <Dialog open={isOpen} onOpenChange={setIsOpen}>
       <DialogTrigger asChild>
-        <Button variant='outline'>
+        <Button variant='ghost' size='icon' aria-label='Team login'>
           <LogIn />
         </Button>
       </DialogTrigger>
@@ -170,7 +167,7 @@ function LogoutDialog() {
   return (
     <Dialog>
       <DialogTrigger asChild>
-        <Button variant='outline' disabled={isLoggingOut}>
+        <Button variant='ghost' aria-label='Log out' disabled={isLoggingOut}>
           {isLoggingOut ? (
             <>
               <Loader2 size={16} className='mr-2 animate-spin' />
@@ -242,118 +239,119 @@ export function Navbar() {
   ];
 
   return (
-    <div
-      className='fixed top-0 left-1/2 z-50 mt-4 w-11/12 max-w-7xl -translate-x-1/2 t500e
-        md:mt-7'
-    >
-      <div className='bg-background/20 w-full rounded-full border shadow-sm
-        backdrop-blur-sm'>
-        <div className='flex w-full items-center justify-between px-2 py-4 lg:px-4'>
-          {/* Logo */}
-          <Link href='/'>
-            <Image
-              src='/assets/img/kdtlogotransparent.png'
-              alt='KDT Logo'
-              width={64}
-              height={64}
-              className='h-auto w-16'
-            />
-          </Link>
+    <header className='fixed inset-x-0 top-0 z-50 border-b bg-background'>
+      <div className='container mx-auto flex h-16 items-center justify-between px-4'>
+        {/* Logo */}
+        <Link href='/'>
+          <Image
+            src='/assets/img/kdtlogotransparent.png'
+            alt='KDT Logo'
+            width={64}
+            height={64}
+            className='size-14'
+            loading='eager'
+          />
+        </Link>
 
-          <div>
-            {/* Navigation Links - Desktop */}
-            <div className='hidden items-center gap-2 lg:flex'>
-              <div className='flex items-center gap-2 lg:gap-4'>
-                <ThemeToggle className={`fade-in-from-right ${getDelayClass(1)}`} />
-                {items.map((item, i) => {
-                  const path = item.toLowerCase();
-                  const itemPath = path === 'home' ? '' : path;
-                  const isActive =
-                    pathname === `/${itemPath}` || (pathname === '/' && item === 'Home');
+        <nav aria-label='Main'>
+          {/* Navigation Links - Desktop */}
+          <div className='hidden items-center gap-2 lg:flex'>
+            <div className='flex items-center gap-1'>
+              {items.map((item, index) => {
+                const path = item.toLowerCase();
+                const itemPath = path === 'home' ? '' : path;
+                const isActive =
+                  pathname === `/${itemPath}` || (pathname === '/' && item === 'Home');
 
-                  return (
-                    <Button
-                      key={item}
-                      asChild
-                      variant={isActive ? 'default' : 'outline'}
-                      className={`text-base font-medium fade-in-from-right
-                      ${getDelayClass(i + 1)}`}
-                    >
-                      <Link href={`/${itemPath}`}>{item}</Link>
-                    </Button>
-                  );
-                })}
-              </div>
-              <div
-                className={`mx-4 flex items-center fade-in-from-right
-                  ${getDelayClass(items.length + 2)}`}
-              >
-                {authSection}
-              </div>
-            </div>
-
-            {/* Mobile Menu Button */}
-            <div className='flex h-auto items-center gap-4 lg:hidden'>
-              <ThemeToggle />
-              {/* turned off for now, just playing */}
-              {/* <LanguageSelector /> */}
-              <Sheet open={open} onOpenChange={setOpen}>
-                <SheetTrigger asChild>
-                  <div role='button' className='rounded-3xl p-2 outline'>
-                    <Menu />
-                  </div>
-                </SheetTrigger>
-                <SheetContent side='right'>
-                  <SheetHeader className='flex items-center'>
-                    <SheetTitle>
-                      <Image
-                        src='/assets/img/kdtlogotransparent.png'
-                        alt='KDT Logo'
-                        width={112}
-                        height={112}
-                        className='mx-auto h-auto w-28'
-                      />
-                    </SheetTitle>
-                  </SheetHeader>
-                  <div
-                    className='mx-auto flex w-1/2 flex-col items-center justify-center
-                      space-y-4 text-xl'
+                return (
+                  <Button
+                    key={item}
+                    asChild
+                    variant={isActive ? 'secondary' : 'ghost'}
+                    className={`fade-in-from-right ${getDelayClass(index + 1)}`}
                   >
-                    <div className='flex items-center justify-center'>
-                      <ThemeToggle />
-                    </div>
-                    {items.map((item) => {
-                      const path = item.toLowerCase();
-                      const itemPath = path === 'home' ? '' : path;
-                      const isActive =
-                        pathname === `/${itemPath}` ||
-                        (pathname === '/' && item === 'Home');
-
-                      return (
-                        <Button
-                          key={item}
-                          asChild
-                          variant={isActive ? 'default' : 'ghost'}
-                          onClick={() => setOpen(false)}
-                          className='w-full justify-center text-lg'
-                        >
-                          <Link href={`/${itemPath}`}>{item}</Link>
-                        </Button>
-                      );
-                    })}
-                    <div className='flex flex-col items-center gap-4'>{authSection}</div>
-                    <div className='flex w-full justify-center'>
-                      <IconLink links={linkIcons} />
-                    </div>
-                  </div>
-                </SheetContent>
-              </Sheet>
-
-              <div className='mr-1'></div>
+                    <Link
+                      href={`/${itemPath}`}
+                      aria-current={isActive ? 'page' : undefined}
+                    >
+                      {item}
+                    </Link>
+                  </Button>
+                );
+              })}
+            </div>
+            <div
+              className={`fade-in-from-right flex items-center
+                ${getDelayClass(items.length + 2)}`}
+            >
+              <ThemeToggle />
+              {authSection}
             </div>
           </div>
-        </div>
+
+          {/* Mobile Menu Button */}
+          <div className='flex h-auto items-center gap-4 lg:hidden'>
+            {/* turned off for now, just playing */}
+            {/* <LanguageSelector /> */}
+            <Sheet open={open} onOpenChange={setOpen}>
+              <SheetTrigger asChild>
+                <Button variant='ghost' size='icon-lg' aria-label='Open menu'>
+                  <Menu />
+                </Button>
+              </SheetTrigger>
+              <SheetContent side='right'>
+                <SheetHeader className='flex items-center'>
+                  <SheetTitle>
+                    <Image
+                      src='/assets/img/kdtlogotransparent.png'
+                      alt='KDT Logo'
+                      width={112}
+                      height={112}
+                      className='mx-auto h-auto w-28'
+                    />
+                  </SheetTitle>
+                </SheetHeader>
+                <div
+                  className='flex w-full flex-col px-6 items-center justify-center
+                    space-y-4 text-xl'
+                >
+                  {items.map((item) => {
+                    const path = item.toLowerCase();
+                    const itemPath = path === 'home' ? '' : path;
+                    const isActive =
+                      pathname === `/${itemPath}` ||
+                      (pathname === '/' && item === 'Home');
+
+                    return (
+                      <Button
+                        key={item}
+                        asChild
+                        variant={isActive ? 'secondary' : 'ghost'}
+                        onClick={() => setOpen(false)}
+                        className='h-11 w-full justify-center text-lg'
+                      >
+                        <Link
+                          href={`/${itemPath}`}
+                          aria-current={isActive ? 'page' : undefined}
+                        >
+                          {item}
+                        </Link>
+                      </Button>
+                    );
+                  })}
+                  <div className='flex items-center gap-2'>
+                    <ThemeToggle />
+                    {authSection}
+                  </div>
+                  <div className='flex w-full justify-center'>
+                    <IconLink links={linkIcons} />
+                  </div>
+                </div>
+              </SheetContent>
+            </Sheet>
+          </div>
+        </nav>
       </div>
-    </div>
+    </header>
   );
 }
