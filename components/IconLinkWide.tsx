@@ -43,7 +43,8 @@ export function IconLinkWide({
         variant='secondary'
         className={cn(
           `t200e group flex h-auto min-h-16 w-full items-center px-5 py-2 text-base
-          whitespace-normal`,
+          whitespace-normal not-dark:border-2 not-dark:border-chart-3 not-dark:bg-card
+          not-dark:hover:bg-accent`,
           className
         )}
       >
