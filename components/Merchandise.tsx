@@ -10,6 +10,7 @@ import type { ClubData, MerchItem } from '@/types';
 import { getDelayClass } from '@/utils';
 import { ExpandableGridSection } from './ExpandableGridSection';
 import { MediaCard } from './MediaCard';
+import { RubricHtml } from './RubricHtml';
 import { Badge } from './ui/badge';
 import { Card, CardHeader, CardContent, CardFooter } from './ui/card';
 import {
@@ -64,10 +65,7 @@ function MerchDetailsDialog({ item }: { item: MerchItem }) {
             </div>
             <div className='border-t py-3'>
               {item.description ? (
-                <div
-                  className='rubric-description'
-                  dangerouslySetInnerHTML={{ __html: item.description }}
-                />
+                <RubricHtml html={item.description} />
               ) : (
                 <Text variant='default' size='sm' className='text-muted-foreground'>
                   No description available.

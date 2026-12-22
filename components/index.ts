@@ -15,3 +15,4 @@ export { PageTitle } from './PageTitle';
 export { Sparkles } from './Sparkles';
 export { PhotoHero } from './PhotoHero';
 export { ExpandableGridSection } from './ExpandableGridSection';
+export { RubricHtml } from './RubricHtml';
