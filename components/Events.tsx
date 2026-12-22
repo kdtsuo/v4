@@ -14,6 +14,7 @@ import type { ClubData, ClubEvent } from '@/types';
 import { getDelayClass } from '@/utils';
 import { ExpandableGridSection } from './ExpandableGridSection';
 import { MediaCard } from './MediaCard';
+import { RubricHtml } from './RubricHtml';
 import { Badge } from './ui/badge';
 import { Card, CardHeader, CardContent, CardFooter } from './ui/card';
 import {
@@ -240,12 +241,7 @@ function EventDetailsDialog({ event, open }: { event: ClubEvent; open: boolean }
                   <Spinner className='size-8 text-muted' />
                 </div>
               )}
-              {!descLoading && description && (
-                <div
-                  className='rubric-description'
-                  dangerouslySetInnerHTML={{ __html: description }}
-                />
-              )}
+              {!descLoading && description && <RubricHtml html={description} />}
               {!descLoading && !description && (
                 <Text variant='default' size='sm' className='text-muted-foreground'>
                   No description available.
